@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oleg Lazari — Vulnerability Research</title>
-<meta name="description" content="Oleg Lazari — vulnerability research, reverse engineering, exploit development.">
+<title>Oleg Lazari: Vulnerability Research</title>
+<meta name="description" content="Oleg Lazari: vulnerability research, reverse engineering, exploit development.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23090c12'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23f0b429' font-family='monospace'>&#955;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,18 +126,18 @@
 
 <div class="wrap">
   <header class="hero">
-    <div class="tag"><span class="dot"></span><span>process: oleg --mode=research</span></div>
+    <div class="tag"><span class="dot"></span><span>oleglazari.sh</span></div>
     <h1><span id="name" data-final="Oleg Lazari">Oleg Lazari</span><span class="cursor">_</span></h1>
     <p class="role" id="role" data-final="vulnerability research &#xB7; reverse engineering &#xB7; exploit dev">vulnerability research &middot; reverse engineering &middot; exploit dev</p>
-    <p>I find memory-corruption bugs in real software and write exploits to prove they matter.</p>
-    <p>Security researcher. Binary analysis, coverage-guided fuzzing, browser exploitation. BS Cybersecurity at RIT, class of 2027.</p>
+    <p>I find memory-corruption bugs in real software and write exploits for them.</p>
+    <p>Security researcher. Binary analysis, coverage-guided fuzzing, mobile exploitation. BS Cybersecurity at RIT, class of 2027.</p>
 
     <pre class="hex" id="hex" aria-label="probe. break. prove.">00000000  <span class="byte hl">70</span> <span class="byte hl">72</span> <span class="byte hl">6f</span> <span class="byte hl">62</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">62</span>  <span class="byte hl">72</span> <span class="byte hl">65</span> <span class="byte hl">61</span> <span class="byte hl">6b</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">70</span> <span class="byte hl">72</span>   <span class="byte asc">|probe. b reak. pr|</span>
 00000010  <span class="byte hl">6f</span> <span class="byte hl">76</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">0a</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>  <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>   <span class="byte asc">|ove.____ ________|</span></pre>
 
     <nav class="meta">
       <a href="https://github.com/ol2764RIT">github/ol2764RIT</a>
-      <a href="mailto:ol2764@rit.edu">ol2764@rit.edu</a>
+      <a href="mailto:oleglazari97@gmail.com">oleglazari97@gmail.com</a>
       <span>Glen Burnie, MD</span>
     </nav>
     <div class="scrollcue"><span class="ln"></span><span>scroll to disassemble</span></div>
@@ -147,8 +147,8 @@
     <div class="seg__addr"><span class="nm">.text</span><span class="of">0x0040</span></div>
     <div class="seg__body">
       <p class="lbl rv"><span class="c">$</span> <span class="scramble" data-final="whoami">whoami</span></p>
-      <p>I work bugs end to end. Write the harness, triage the crash, reverse whatever I need to until the root cause makes sense, build a PoC that lands reliably. I care more about understanding <em>why</em> a primitive works than just having a trigger. Most of my time right now goes to userland memory corruption, kernel research, and V8.</p>
-      <p>I run the Vulnerability Research Interest Group at RITSEC. We study modern mitigations like PAC and MTE, and how to beat them.</p>
+      <p>I work bugs end to end. Write the harness, triage the crash, reverse whatever I need to until the root cause makes sense, build a PoC that lands reliably. Most of my time right now goes to userland memory corruption, kernel research, and mobile.</p>
+      <p>I co-lead the Vulnerability Research Interest Group at RITSEC. Right now we're studying how to fuzz XNU.</p>
     </div>
   </section>
 
@@ -164,12 +164,12 @@
       <div class="rec">
         <div class="rhead"><span class="rid">DjVuLibre</span><span class="rcls">heap overflow + UAF &middot; RCE-class</span></div>
         <h3>Heap buffer overflow &amp; use-after-free chain</h3>
-        <p>Both bugs are RCE-class. Found them through coverage-guided fuzzing under tight resource constraints. Reported to the maintainer on a 90-day disclosure timeline.</p>
+        <p>Both bugs are RCE-class. Found them through coverage-guided fuzzing under tight resource constraints.</p>
       </div>
       <div class="rec">
         <div class="rhead"><span class="rid">Linux &middot; ksmbd</span><span class="rcls">heap over-read + UAF write</span></div>
         <h3>In-kernel SMB server memory-safety bugs</h3>
-        <p>Found heap over-reads and a use-after-free write in ksmbd using custom syzkaller definitions and source-level review. Reported upstream.</p>
+        <p>Found heap over-reads and a use-after-free write in ksmbd using custom syzkaller definitions and source-level review.</p>
       </div>
     </div>
   </section>
@@ -202,18 +202,18 @@
     <div class="seg__body">
       <p class="lbl rv"><span class="c">//</span> <span class="scramble" data-final="working set">working set</span></p>
       <ul class="k">
-        <li><em>Reverse engineering</em> — Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
-        <li><em>Fuzzing &amp; analysis</em> — AFL++, LibFuzzer, Fuzzilli, syzkaller, sanitizers, Valgrind</li>
-        <li><em>Exploitation</em> — pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
-        <li><em>Languages</em> — C/C++, Python, Rust, x86/x64 assembly</li>
-        <li><em>Low-level / hardware</em> — eBPF, Linux kernel, UART/SPI/I2C, JTAG, firmware</li>
+        <li><em>Reverse engineering</em>:Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
+        <li><em>Fuzzing &amp; analysis</em>:AFL++, LibFuzzer, Fuzzilli, syzkaller, sanitizers, Valgrind</li>
+        <li><em>Exploitation</em>:pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
+        <li><em>Languages</em>:C/C++, Python, Rust, x86/x64 assembly</li>
+        <li><em>Low-level / hardware</em>:eBPF, Linux kernel, UART/SPI/I2C, JTAG, firmware</li>
       </ul>
     </div>
   </section>
 
   <footer>
     <span>oleglazari.sh</span>
-    <span><a href="https://github.com/ol2764RIT">github</a> &middot; <a href="mailto:ol2764@rit.edu">email</a></span>
+    <span><a href="https://github.com/ol2764RIT">github</a> &middot; <a href="mailto:oleglazari97@gmail.com">email</a></span>
   </footer>
 </div>
 
