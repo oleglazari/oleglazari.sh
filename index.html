@@ -24,35 +24,15 @@
   body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--disp);
        font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
     background:
       linear-gradient(var(--bg-2) 1px,transparent 1px) 0 0/100% 2.2rem,
-      radial-gradient(1400px 700px at 80% -5%,rgba(240,180,41,.06),transparent 55%),
-      radial-gradient(800px 800px at 10% 90%,rgba(240,180,41,.03),transparent 50%);
+      radial-gradient(1400px 700px at 80% -5%,rgba(240,180,41,.05),transparent 55%);
     -webkit-mask-image:linear-gradient(transparent,#000 6rem);mask-image:linear-gradient(transparent,#000 6rem)}
 
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse 600px 400px at 50% 40%,rgba(240,180,41,.025),transparent);
-    animation:breathe 8s ease-in-out infinite}
-  @keyframes breathe{0%,100%{opacity:.6}50%{opacity:1}}
-
-  #sigil-field{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  #sigil-field .sg{position:absolute;font-family:var(--mono);color:var(--ghost);
-    opacity:0;animation:sigilIn 2s ease forwards;line-height:1.3;font-size:.75rem;
-    user-select:none;white-space:pre}
-  @keyframes sigilIn{to{opacity:1}}
-  #sigil-field .sg-1{top:8%;left:5%;font-size:1.1rem;animation-delay:.3s}
-  #sigil-field .sg-2{top:15%;right:8%;animation-delay:.7s}
-  #sigil-field .sg-3{top:35%;left:3%;animation-delay:1.1s}
-  #sigil-field .sg-4{top:55%;right:4%;animation-delay:1.5s}
-  #sigil-field .sg-5{top:70%;left:6%;animation-delay:1.9s}
-  #sigil-field .sg-6{top:85%;right:7%;animation-delay:2.3s}
-  #sigil-field .sg-7{top:25%;left:88%;animation-delay:.5s;font-size:.65rem}
-  #sigil-field .sg-8{top:45%;left:92%;animation-delay:1.3s}
-  #sigil-field .sg-9{top:5%;left:45%;animation-delay:.9s;font-size:.6rem}
-  #sigil-field .sg-10{bottom:8%;left:40%;animation-delay:2.1s}
-  #sigil-field .sg-braille{top:20%;right:2%;animation-delay:1.8s;font-size:.55rem;opacity:0;animation:sigilIn 3s ease forwards}
-  @media(max-width:768px){#sigil-field{display:none}}
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  #stars .s{position:absolute;border-radius:50%;background:#c8c4b8}
+  @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * 0.2)}}
 
   .wrap{position:relative;z-index:1;max-width:62rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
   a{color:var(--amber);text-decoration:none}
@@ -134,66 +114,13 @@
   @media(prefers-reduced-motion:reduce){
     .rv{opacity:1!important}.hex .byte{opacity:1!important;animation:none!important}
     #boot{display:none}h1 .cursor{animation:none}.tag .dot{animation:none}
-    #sigil-field{display:none}body::after{animation:none}
+    #stars .s{animation:none!important}
   }
 </style>
 </head>
 <body>
 
-<div id="sigil-field" aria-hidden="true">
-<pre class="sg sg-1">  ┌─◈─┐
-  │ ⊙ │
-  └─◈─┘</pre>
-<pre class="sg sg-2">◈──⊕──◈
-   │
-   ✦</pre>
-<pre class="sg sg-3">⌖
-│
-⊙
-│
-⌖</pre>
-<pre class="sg sg-4">∴ ⌖ ∵
-  ◉
-∵ ⌖ ∴</pre>
-<pre class="sg sg-5">✦─⊙─✦</pre>
-<pre class="sg sg-6">  ◈
- /|\
-⌖─⊕─⌖
- \|/
-  ◈</pre>
-<pre class="sg sg-7">◈
-│
-⊕
-│
-◈</pre>
-<pre class="sg sg-8">┌───┐
-│ ◈ │
-⊕   ⊕
-│ ◈ │
-└───┘</pre>
-<pre class="sg sg-9">⌖─∴─⊕─∵─⌖</pre>
-<pre class="sg sg-10"> ◈ ◈ ◈
-◈──⊙──◈
- ◈ ◈ ◈</pre>
-<pre class="sg sg-braille">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⡴⠊⠳⡄
-⠀⠀⠀⣄⠀⡀⠀⠀⢀⢀⣇⠀⠀⠀⠀⢷⡞⢀⡷
-⠀⠀⠀⠀⠀⢁⡤⠶⠛⢻⡿⠳⢶⣧⣤⣀⣠⣼⡇
-⠀⣰⢶⣄⡼⠋⠀⠀⠀⢸⡇⠀⠀⠀⠈⠉⠀⢸⡇
-⢸⣧⣹⡏⠁⠀⠀⣠⡄⢸⡇⣴⡀⠀⠀⠀⠀⢸⡇
-⠀⠉⢻⡇⠁⠀⢠⣽⣹⣼⣧⢧⢏⡆⠀⠀⠀⢸⡇
-⠀⠀⢸⡇⠀⠀⠈⢿⣽⣿⣿⣭⠞⠁⠀⠀⣠⣿⣧
-⠀⠰⠾⢻⣿⡛⠓⠛⠛⢻⡟⠛⠛⠛⠛⠛⢷⣿⡿
-⠀⠀⠀⠘⠻⣿⣯⣅⣀⣸⡧⠒⠲⣄⠀⠀⠀⣿⠇
-⠀⠀⠀⠀⠀⡼⢃⡝⠀⣸⣇⣀⠀⢸⡇⠀⠀⣿⠀
-⠀⠀⠀⠉⠉⠀⠀⠈⢩⢽⡿⠏⠠⢾⡇⠀⠀⣿⠀
-⠀⠀⡀⠀⠀⠀⠀⠀⣀⣸⡇⠀⢰⡾⠁⠀⠀⣿⣠
-⠀⠀⣧⡀⣠⣦⣔⠒⠒⢻⡏⠛⢻⣇⡄⠀⣼⣿⠁
-⠀⠀⠈⢻⠏⣅⣽⢃⣀⢸⣧⢠⡄⠀⡀⡾⠁⣿⠀
-⠀⠀⠀⡎⠀⠉⠁⠘⢾⢿⡟⣯⣼⣟⣿⠁⠀⣿⠀
-⠀⠀⠀⣃⠠⣦⡀⠀⠈⢻⡿⠁⠈⢽⡗⢶⠀⣏⠀
-⠀⠀⠘⢿⣦⣼⢿⣀⡀⢸⣇⣴⡾⠛⠓⠋⠀⠀⠀</pre>
-</div>
+<div id="stars" aria-hidden="true"></div>
 
 <div id="boot" aria-hidden="true"><div class="log" id="bootlog"></div></div>
 
@@ -202,8 +129,8 @@
     <div class="tag"><span class="dot"></span><span>process: oleg --mode=research</span></div>
     <h1><span id="name" data-final="Oleg Lazari">Oleg Lazari</span><span class="cursor">_</span></h1>
     <p class="role" id="role" data-final="vulnerability research &#xB7; reverse engineering &#xB7; exploit dev">vulnerability research &middot; reverse engineering &middot; exploit dev</p>
-    <p>I find memory-corruption bugs in real software, prove they're exploitable, and help get them fixed.</p>
-    <p>Security researcher — binary analysis, coverage-guided fuzzing, browser exploitation. BS Cybersecurity, RIT (2027).</p>
+    <p>I find memory-corruption bugs in real software and write exploits to prove they matter.</p>
+    <p>Security researcher. Binary analysis, coverage-guided fuzzing, browser exploitation. BS Cybersecurity at RIT, class of 2027.</p>
 
     <pre class="hex" id="hex" aria-label="probe. break. prove.">00000000  <span class="byte hl">70</span> <span class="byte hl">72</span> <span class="byte hl">6f</span> <span class="byte hl">62</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">62</span>  <span class="byte hl">72</span> <span class="byte hl">65</span> <span class="byte hl">61</span> <span class="byte hl">6b</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">70</span> <span class="byte hl">72</span>   <span class="byte asc">|probe. b reak. pr|</span>
 00000010  <span class="byte hl">6f</span> <span class="byte hl">76</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">0a</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>  <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>   <span class="byte asc">|ove.____ ________|</span></pre>
@@ -220,8 +147,8 @@
     <div class="seg__addr"><span class="nm">.text</span><span class="of">0x0040</span></div>
     <div class="seg__body">
       <p class="lbl rv"><span class="c">$</span> <span class="scramble" data-final="whoami">whoami</span></p>
-      <p>I work the full path of a bug: write the harness, triage the crash, reverse the internals until the root cause is clear, and build a reliable proof-of-concept. My center of gravity is understanding <em>why</em> a primitive works — not just that it does — across userland memory corruption, kernel research, and JavaScript-engine exploitation.</p>
-      <p>I lead the Vulnerability Research Interest Group at RITSEC, mentoring students on modern mitigations like PAC and MTE and the techniques that defeat them.</p>
+      <p>I work bugs end to end. Write the harness, triage the crash, reverse whatever I need to until the root cause makes sense, build a PoC that lands reliably. I care more about understanding <em>why</em> a primitive works than just having a trigger. Most of my time right now goes to userland memory corruption, kernel research, and V8.</p>
+      <p>I run the Vulnerability Research Interest Group at RITSEC. We study modern mitigations like PAC and MTE, and how to beat them.</p>
     </div>
   </section>
 
@@ -232,17 +159,17 @@
       <div class="rec">
         <div class="rhead"><span class="rid">CVE-2026-30409</span><span class="rcls">CRoaring &middot; int underflow &rarr; OOB read</span></div>
         <h3>Out-of-bounds read in bitmap serialization</h3>
-        <p>Integer underflow in the bitmap serialization path leading to an out-of-bounds read. Found with structure-aware LibFuzzer harnesses reaching 90%+ coverage; triaged and reported via coordinated disclosure.</p>
+        <p>Integer underflow in bitmap serialization that causes an out-of-bounds read. I wrote structure-aware LibFuzzer harnesses to find it, got to 90%+ coverage on the target. Coordinated disclosure.</p>
       </div>
       <div class="rec">
         <div class="rhead"><span class="rid">DjVuLibre</span><span class="rcls">heap overflow + UAF &middot; RCE-class</span></div>
         <h3>Heap buffer overflow &amp; use-after-free chain</h3>
-        <p>RCE-class heap corruption found via resource-constrained, coverage-guided fuzzing. Coordinated disclosure with the upstream maintainer inside a 90-day window.</p>
+        <p>Both bugs are RCE-class. Found them through coverage-guided fuzzing under tight resource constraints. Reported to the maintainer on a 90-day disclosure timeline.</p>
       </div>
       <div class="rec">
         <div class="rhead"><span class="rid">Linux &middot; ksmbd</span><span class="rcls">heap over-read + UAF write</span></div>
         <h3>In-kernel SMB server memory-safety bugs</h3>
-        <p>Heap over-reads and use-after-free writes in the ksmbd driver, surfaced with customized syzkaller definitions plus source-level analysis; reported upstream.</p>
+        <p>Found heap over-reads and a use-after-free write in ksmbd using custom syzkaller definitions and source-level review. Reported upstream.</p>
       </div>
     </div>
   </section>
@@ -254,18 +181,18 @@
       <div class="rec">
         <div class="rhead"><span class="rid">V8</span><span class="rcls">browser exploitation</span></div>
         <h3>Chrome / V8 n-day exploit chains</h3>
-        <p>Three technical writeups and fully reliable PoC chains for V8 CVEs — type confusion through sandbox escape to arbitrary code execution. Reversed TurboFan/Maglev, GC behavior, and JSPI stack switching to understand each primitive end to end.</p>
+        <p>Three full exploit chains for V8 CVEs, each with a writeup. Type confusion through sandbox escape to code execution. Each one meant reversing TurboFan/Maglev internals, GC behavior, and JSPI stack switching to really understand the primitives.</p>
       </div>
       <div class="rec">
         <div class="rhead"><span class="rid">FuzzillAI</span><span class="rcls">fuzzing infrastructure</span></div>
         <h3>Distributed, adaptive fuzzing framework</h3>
-        <p>A distributed fuzzer — 10+ nodes, PostgreSQL-backed corpus sync — using Thompson Sampling for adaptive mutator selection (~35% faster coverage growth over static-weight baselines), plus coverage-plateau detection with ML-driven corpus generation. Surfaced previously undocumented V8 JIT behavioral anomalies.</p>
+        <p>Distributed fuzzing setup: 10+ nodes with PostgreSQL-backed corpus sync. Uses Thompson Sampling to pick mutators, which gets about 35% faster coverage growth compared to static weights. Also built coverage-plateau detection with ML-based corpus generation. Turned up some V8 JIT behavior that wasn't documented anywhere.</p>
         <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
       </div>
       <div class="rec">
         <div class="rhead"><span class="rid">RE tooling</span><span class="rcls">automation</span></div>
         <h3>Headless Ghidra analysis pipeline</h3>
-        <p>Automated an RE pipeline on headless Ghidra — CFG and decompiler extraction, ML-assisted function-signature recovery via local LLaMA — applied across ICS firmware images with automated symbol annotation.</p>
+        <p>RE pipeline built on headless Ghidra. Extracts CFGs and decompiler output, then runs a local LLaMA to recover function signatures. I've used it across ICS firmware images with automated symbol annotation.</p>
       </div>
     </div>
   </section>
@@ -297,6 +224,25 @@
   var CH = "ABCDEF0123456789!<>-_\\/[]{}=+*^?#@%&";
   function rc(){return CH[Math.floor(Math.random()*CH.length)];}
 
+  // starfield
+  (function(){
+    var el=document.getElementById("stars");
+    if(!el)return;
+    for(var i=0;i<140;i++){
+      var d=document.createElement("div");
+      d.className="s";
+      var size=Math.random()<0.12?2:1;
+      var o=(0.1+Math.random()*0.5).toFixed(2);
+      d.style.cssText="width:"+size+"px;height:"+size+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;opacity:"+o;
+      if(Math.random()<0.18){
+        d.style.setProperty("--o",o);
+        d.style.animation="twinkle "+(3+Math.random()*5).toFixed(1)+"s ease-in-out infinite";
+        d.style.animationDelay=(Math.random()*6).toFixed(1)+"s";
+      }
+      el.appendChild(d);
+    }
+  })();
+
   function scramble(el, finalText, dur, done){
     if(reduce){el.textContent=finalText;if(done)done();return;}
     var start=performance.now(), n=finalText.length;
@@ -321,7 +267,7 @@
     "<span class='ts'>[  0.012840]</span> NX (Execute Disable) protection: active",
     "<span class='ts'>[  0.019337]</span> SMAP (Supervisor Mode Access Prevention): active",
     "<span class='ts'>[  0.031002]</span> Memory: 16384MB available",
-    "<span class='ts'>[  0.048891]</span> CPU: x86_64 — mitigations=auto",
+    "<span class='ts'>[  0.048891]</span> CPU0: x86_64 compatible, mitigations=auto",
     "<span class='ts'>[  0.052100]</span> Spectre v2 : Mitigation: Enhanced IBRS + IBPB",
     "<span class='ts'>[  0.063200]</span> <span class='mod'>initramfs</span>: loading modules",
     "<span class='ts'>[  0.081440]</span> Loading segment <span class='warn'>.text</span> ............ <span class='ok'>ok</span>",
@@ -372,33 +318,6 @@
       });
     },{threshold:.25});
     document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
-  }
-
-  // mouse trail — sigil particles
-  if(!reduce){
-    var SIGILS="◈⊕⌖⊙✦∴∵◉";
-    var COLORS=["#f0b429","#7a5c16","#4d5663","#f0b429","#283241"];
-    var lastX=0,lastY=0;
-    document.addEventListener("mousemove",function(e){
-      var dx=e.clientX-lastX,dy=e.clientY-lastY;
-      if(dx*dx+dy*dy<600)return;
-      lastX=e.clientX;lastY=e.clientY;
-      var s=document.createElement("span");
-      s.textContent=SIGILS[Math.random()*SIGILS.length|0];
-      var ox=(Math.random()*20-10)|0,oy=(Math.random()*20-10)|0;
-      s.style.cssText="position:fixed;pointer-events:none;user-select:none;z-index:9997;"+
-        "left:"+(e.clientX+ox)+"px;top:"+(e.clientY+oy)+"px;"+
-        "font-family:var(--mono);font-size:"+(8+(Math.random()*6|0))+"px;"+
-        "color:"+COLORS[Math.random()*COLORS.length|0]+";"+
-        "opacity:0.45;transform:translate(-50%,-50%);"+
-        "transition:opacity 1.2s ease-out,transform 1.2s ease-out;";
-      document.body.appendChild(s);
-      requestAnimationFrame(function(){requestAnimationFrame(function(){
-        s.style.opacity="0";
-        s.style.transform="translate(-50%,-50%) scale(0.4)";
-      });});
-      setTimeout(function(){s.remove();},1250);
-    });
   }
 
   window.addEventListener("load",function(){ wireScroll(); runBoot(heroReveal); });
