@@ -313,7 +313,9 @@
   tick();setInterval(tick,30000);
 
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var el=document.getElementById("boot"),log=document.getElementById("log");
+  var el=document.getElementById("boot");
+  try{if(sessionStorage.getItem("booted")){el.classList.add("done");return}}catch(e){}
+  var log=document.getElementById("log");
   var L=[
 "BIOS Date: 04/12/06  Ver: 08.00.12",
 "Checking NVRAM...............<span class='g'>OK</span>",
@@ -459,9 +461,9 @@
     if(i<L.length){
       log.innerHTML+=(i?"\n":"")+L[i];i++;
       el.scrollTop=el.scrollHeight;
-      setTimeout(next,30+Math.random()*50);
+      setTimeout(next,50+Math.random()*80);
     }else{
-      setTimeout(function(){el.classList.add("done")},500);
+      setTimeout(function(){el.classList.add("done");try{sessionStorage.setItem("booted","1")}catch(e){}},600);
     }
   })();
 })();
