@@ -83,9 +83,9 @@
   <div class="sub">vulnerability research / reverse engineering / exploit dev</div>
 
   <div class="bio">
-    <p>I break software and figure out why it broke. Mostly memory corruption: writing fuzzers, triaging crashes, building exploits. Right now I'm spending most of my time on userland bugs, kernel research, and mobile targets.</p>
-    <p>I co-lead the Vulnerability Research Interest Group at RITSEC. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
-    <p>BS Cybersecurity at RIT, class of 2027. Based in Glen Burnie, MD.</p>
+    <p>Security Researcher at <a href="https://www.yourrii.com/">Research Innovations Inc.</a> Previously at Leidos doing RE tooling and eBPF kernel research. I break software and figure out why it broke: writing fuzzers, triaging crashes, building exploits. Mostly userland memory corruption, kernel stuff, and mobile targets right now.</p>
+    <p>I co-lead the <a href="https://www.ritsec.club/">RITSEC</a> Vulnerability Research Interest Group, where I mentor ~7 students on modern mitigations (PAC, MTE) and how to beat them. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
+    <p>BS Cybersecurity at RIT, 3.51 GPA, Dean's List. Class of 2027. Glen Burnie, MD.</p>
   </div>
 
   <pre class="hex"><span class="h">70 72 6f 62 65</span> 2e 20 <span class="h">62 72 65 61 6b</span> 2e 20 <span class="h">70 72</span>  |probe. break. pr|
@@ -94,6 +94,7 @@
   <div class="links">
     <a href="https://github.com/ol2764RIT">github</a>
     <a href="mailto:lazarioleg97@gmail.com">email</a>
+    <a href="/resume-Oleg-Lazari.pdf">resume</a>
   </div>
 
   <div class="section">
@@ -102,19 +103,19 @@
     <div class="entry">
       <span class="entry-id">CVE-2026-30409</span><span class="entry-tag">CRoaring / int underflow -> OOB read</span>
       <h2>Out-of-bounds read in bitmap serialization</h2>
-      <p>Integer underflow in bitmap serialization -> out-of-bounds read. Found it with structure-aware LibFuzzer harnesses at 90%+ coverage. Coordinated disclosure.</p>
+      <p>Integer underflow in bitmap serialization -> OOB read. Structure-aware LibFuzzer harnesses at 90%+ code coverage. Coordinated disclosure.</p>
     </div>
 
     <div class="entry">
       <span class="entry-id">DjVuLibre</span><span class="entry-tag">heap overflow + UAF / RCE-class</span>
       <h2>Heap buffer overflow &amp; use-after-free chain</h2>
-      <p>Both RCE-class. Coverage-guided fuzzing on a shoestring.</p>
+      <p>Both RCE-class. Resource-constrained coverage-guided fuzzing. 90-day coordinated disclosure.</p>
     </div>
 
     <div class="entry">
       <span class="entry-id">Linux / ksmbd</span><span class="entry-tag">heap over-read + UAF write</span>
       <h2>In-kernel SMB server memory-safety bugs</h2>
-      <p>Heap over-reads and a UAF write in ksmbd. Custom syzkaller definitions + source review.</p>
+      <p>Heap over-reads and UAF writes. Custom syzkaller definitions + agentic source analysis.</p>
     </div>
   </div>
 
@@ -124,20 +125,26 @@
     <div class="entry">
       <span class="entry-id">V8</span><span class="entry-tag">browser exploitation</span>
       <h2>Chrome / V8 n-day exploit chains</h2>
-      <p>Wrote three end-to-end exploit chains for V8 CVEs. Type confusion -> sandbox escape -> code exec. Had to reverse TurboFan/Maglev, GC internals, and JSPI stack switching for each one.</p>
+      <p>Three published writeups + fully reliable PoC chains: <a href="https://issues.chromium.org/issues/40059133">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://issues.chromium.org/issues/415849508">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://issues.chromium.org/issues/421529498">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
     </div>
 
     <div class="entry">
-      <span class="entry-id">FuzzillAI</span><span class="entry-tag">fuzzing infrastructure</span>
+      <span class="entry-id">FuzzillAI</span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
       <h2>Distributed, adaptive fuzzing framework</h2>
-      <p>10+ node distributed fuzzer with PostgreSQL corpus sync. Thompson Sampling for mutator selection, ~35% faster coverage vs static weights. Turned up undocumented V8 JIT behavior.</p>
+      <p>10+ node distributed fuzzer, PostgreSQL-backed corpus sync. Thompson Sampling for mutator selection: ~35% faster coverage growth vs static weights. Coverage plateau detection with ML-based corpus generation. Turned up undocumented V8 JIT optimization flaws.</p>
       <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
     </div>
 
     <div class="entry">
-      <span class="entry-id">RE tooling</span><span class="entry-tag">automation</span>
-      <h2>Headless Ghidra analysis pipeline</h2>
-      <p>Headless Ghidra pipeline that pulls CFGs/decompiler output and uses local LLaMA for function signature recovery. Ran it on ICS firmware.</p>
+      <span class="entry-id">Leidos</span><span class="entry-tag">RE automation + kernel research</span>
+      <h2>Headless Ghidra pipeline &amp; eBPF research</h2>
+      <p>Automated RE pipeline on headless Ghidra with LLaMA-based function signature recovery. Reverse engineered 4 ICS firmware images (Cisco IOS, Digi Transport, Phoenix Contact), cut manual analysis 70%. Also built eBPF kernel security tooling: process hiding via bpf_probe_read hook interception, syscall table manipulation for stealth/persistence research.</p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-id">CTF design</span><span class="entry-tag">RITSEC CTF + ISTS 2026</span>
+      <h2>Challenge design</h2>
+      <p>Designed 5 challenges across 4 categories. Grounded in current papers (ePrint 2025/376, Tree Borrows PLDI 2025, Bourefis et al. MobiSec 2024): chained CSIDH-512 oracle attacks, Kipnis-Shamir UOV key recovery, Intel TSX anti-debugging RE, SDR/FHSS protocol RE, deterministic Rust+C CFI bypass.</p>
     </div>
   </div>
 
@@ -145,10 +152,12 @@
     <div class="section-hd">tools</div>
     <ul class="tools">
       <li><em>RE</em>: Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
-      <li><em>Fuzzing</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, sanitizers, Valgrind</li>
-      <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape</li>
-      <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 asm</li>
-      <li><em>Low-level</em>: eBPF, Linux kernel, UART/SPI/I2C, JTAG, firmware</li>
+      <li><em>Fuzzing</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, ASan/UBSan/TSan/MSan, Valgrind</li>
+      <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
+      <li><em>Bug classes</em>: memory corruption, type confusion, integer arithmetic, race conditions, UAF</li>
+      <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 asm, Go, Bash</li>
+      <li><em>Infra</em>: Docker, Kubernetes, Git, CI/CD, PostgreSQL</li>
+      <li><em>Hardware</em>: eBPF, Linux kernel, UART/SPI/I2C, STM32, Saleae, JTAG, firmware</li>
     </ul>
   </div>
 
