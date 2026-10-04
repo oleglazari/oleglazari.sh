@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>blog - Oleg Lazari</title>
+<meta name="description" content="Writing by Oleg Lazari. Exploit dev, fuzzing, vulnerability research.">
+<meta property="og:title" content="blog - Oleg Lazari">
+<meta property="og:description" content="Writing by Oleg Lazari. Exploit dev, fuzzing, vulnerability research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oleglazari.sh/blog">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="blog - Oleg Lazari">
+<meta name="twitter:description" content="Writing by Oleg Lazari. Exploit dev, fuzzing, vulnerability research.">
+<meta name="theme-color" content="#245EDC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230055EA'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23fff' font-family='monospace'>&#955;</text></svg>">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  body{
+    min-height:100vh;font:13px/1.6 Tahoma,Geneva,sans-serif;color:#000;
+    padding:0 0 36px;
+    background:
+      radial-gradient(ellipse 900px 220px at 12% 22%,rgba(255,255,255,0.35) 0%,transparent 60%),
+      radial-gradient(ellipse 550px 160px at 52% 16%,rgba(255,255,255,0.3) 0%,transparent 60%),
+      radial-gradient(ellipse 380px 140px at 82% 26%,rgba(255,255,255,0.2) 0%,transparent 60%),
+      linear-gradient(to bottom,
+        #245EDC 0%,#3674E0 10%,#5A9AEE 20%,#78B4F0 30%,
+        #58A032 38%,#4B8F28 45%,#3D7A20 55%,#4B8F28 65%,#58A032 80%,#4B8F28 100%);
+    background-attachment:fixed;
+  }
+
+  ::selection{background:#3399FF;color:#fff}
+  a{color:#0066CC}
+  a:hover{color:#003399;text-decoration:underline}
+
+  .desktop{padding:20px 16px;max-width:880px;margin:0 auto}
+
+  .win{margin-bottom:18px;border-radius:8px 8px 0 0;
+    box-shadow:2px 3px 10px rgba(0,0,0,0.35);overflow:hidden}
+  .win-title{
+    background:linear-gradient(180deg,
+      #0997FF 0%,#0A5AE6 3%,#0F6AFF 5%,
+      #0957D4 8%,#0650CC 25%,#0349C1 50%,
+      #0344BA 75%,#0553CE 92%,#066AE8 100%);
+    padding:3px 4px 3px 8px;display:flex;align-items:center;min-height:28px;
+    border-radius:8px 8px 0 0;
+  }
+  .win-title-text{flex:1;color:#fff;font:bold 13px Tahoma,Geneva,sans-serif;
+    text-shadow:1px 1px 2px rgba(0,0,50,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .win-btns{display:flex;gap:2px}
+  .win-btn{width:21px;height:21px;border-radius:3px;
+    font-size:14px;line-height:21px;text-align:center;color:#fff;cursor:default}
+  .win-btn-min,.win-btn-max{
+    background:linear-gradient(180deg,#1556B8 0%,#1050A8 50%,#0D4490 100%);
+    border:1px solid #1050A8}
+  .win-btn-close{
+    background:linear-gradient(180deg,#C42B17 0%,#B01A08 50%,#901508 100%);
+    border:1px solid #A01A10}
+
+  .win-body{background:#ECE9D8;padding:16px;border:2px solid #0055EA;border-top:none}
+
+  .win-body h1{font:bold 20px Tahoma,Geneva,sans-serif;color:#003399;margin-bottom:4px}
+  .win-body p{margin-bottom:8px;font-size:13px;line-height:1.6}
+
+  .back{font-size:13px;margin-bottom:16px;display:inline-block}
+
+  .blog-list{list-style:none}
+  .blog-list li{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #D2CFC0}
+  .blog-list li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+  .blog-list .date{font-size:12px;color:#555;display:block;margin-bottom:2px}
+  .blog-list a{font-size:14px;color:#0066CC;font-weight:bold}
+  .blog-list .desc{font-size:13px;color:#555;margin-top:4px}
+
+  .taskbar{position:fixed;bottom:0;left:0;right:0;z-index:40;
+    background:linear-gradient(180deg,#1F66D4 0%,#1050B0 3%,#0D47A1 50%,#0D47A1 97%,#0A3980 100%);
+    height:36px;display:flex;align-items:center;padding:0 4px;
+    border-top:2px solid #4488E8;font:bold 12px Tahoma,Geneva,sans-serif}
+  .start-btn{
+    background:linear-gradient(180deg,#1E6E1A 0%,#1A6216 30%,#165814 60%,#124E10 100%);
+    color:#fff;border:none;border-radius:0 8px 8px 0;
+    padding:2px 12px 2px 6px;height:28px;cursor:default;
+    font:bold 13px Tahoma,Geneva,sans-serif;
+    display:flex;align-items:center;gap:6px;
+    text-shadow:1px 1px 1px rgba(0,0,0,0.4)}
+  .start-flag{display:flex}
+  .start-flag svg{width:18px;height:16px}
+  .tb-links{flex:1;display:flex;gap:3px;margin-left:6px}
+  .tb-link{background:linear-gradient(180deg,#1A4C9A 0%,#153D80 100%);
+    color:#fff;text-decoration:none;padding:2px 10px;height:24px;
+    display:flex;align-items:center;font-size:12px;border:1px solid #1E4E8C;
+    text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
+  .tb-link:hover{background:linear-gradient(180deg,#2060B0 0%,#1A4C9A 100%);text-decoration:none;color:#fff}
+  .tray{margin-left:auto;color:#fff;font:12px Tahoma,Geneva,sans-serif;
+    background:#0D47A1;padding:2px 12px;height:28px;display:flex;align-items:center;
+    border-left:2px solid #1050B0;text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
+
+  @media(max-width:600px){
+    .desktop{padding:8px}
+    .win-body{padding:12px}
+    .tb-links{display:none}
+    .win-title-text{font-size:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">C:\oleg\blog - Internet Explorer</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
+    </div>
+    <div class="win-body">
+      <a href="/" class="back">&larr; back to desktop</a>
+      <h1>writing</h1>
+      <p>Going to write about whatever I'm working on and all my ideas.</p>
+
+      <ul class="blog-list">
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068: V8 WASM/JS null type confusion</a>
+          <div class="desc">Full n-day analysis of a WASM/JS null type confusion in V8. Root cause, exploit chain, PoC walkthrough.</div>
+        </li>
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419: V8 StoreStoreElimination (ITW)</a>
+          <div class="desc">In-the-wild StoreStoreElimination bug. TurboFan pipeline analysis, reliable exploitation path.</div>
+        </li>
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959: Wasm type canonicalization + birthday attack</a>
+          <div class="desc">Wasm type canonicalization confused via MurmurHash64A birthday collisions. Type confusion to code execution.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="taskbar">
+  <div class="start-btn">
+    <span class="start-flag"><svg viewBox="0 0 20 18"><rect x="1" y="1" width="8" height="7" fill="#FF0000" rx="1"/><rect x="11" y="1" width="8" height="7" fill="#00A2ED" rx="1"/><rect x="1" y="10" width="8" height="7" fill="#00A651" rx="1"/><rect x="11" y="10" width="8" height="7" fill="#FFB900" rx="1"/></svg></span>
+    start
+  </div>
+  <div class="tb-links">
+    <a href="/" class="tb-link">home</a>
+    <a href="https://github.com/ol2764RIT" class="tb-link">github</a>
+    <a href="mailto:lazarioleg97@gmail.com" class="tb-link">email</a>
+  </div>
+  <div class="tray" id="clock"></div>
+</div>
+
+<script>
+(function(){
+  var ck=document.getElementById("clock");
+  function tick(){
+    var d=new Date();
+    ck.textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  }
+  tick();setInterval(tick,30000);
+})();
+</script>
+</body>
+</html>
