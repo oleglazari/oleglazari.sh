@@ -188,7 +188,7 @@
         <p>Three published writeups + fully reliable PoC chains: <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
       </div>
       <div class="entry">
-        <span class="entry-id"><a href="https://github.com/ol2764RIT/FuzzillAI">FuzzillAI</a></span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
+        <span class="entry-id"><a href="https://github.com/VRIG-RITSEC/fuzzillai">FuzzillAI</a></span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
         <h2>Distributed, adaptive fuzzing framework</h2>
         <p>10+ node distributed fuzzer, PostgreSQL-backed corpus sync. Thompson Sampling for mutator selection: ~35% faster coverage growth vs static weights. Coverage plateau detection with ML-based corpus generation. Turned up undocumented V8 JIT optimization flaws.</p>
         <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
@@ -262,13 +262,13 @@
     <div class="win-body">
       <div class="entry">
         <span class="entry-id">VRIG</span><span class="entry-tag">OS fundamentals</span>
-        <h2>Operating system internals for VR</h2>
+        <h2><a href="https://docs.google.com/presentation/d/1F2Suwd7WR0Bz1fZJ_NKvADNf1MuIOgXMOR5AUTQv8vs/edit?usp=sharing">Operating system internals for VR</a></h2>
         <p>Process memory layout, virtual memory, syscall interface. Presented to VRIG members as foundation for kernel-level exploitation.</p>
       </div>
       <div class="entry">
         <span class="entry-id">VRIG</span><span class="entry-tag">modern mitigations</span>
-        <h2>PAC and MTE: how they work and how to beat them</h2>
-        <p>ARM Pointer Authentication and Memory Tagging Extension internals, known bypass classes, and what they mean for exploitation on Apple Silicon and Android.</p>
+        <h2><a href="https://www.canva.com/design/DAHWiN_mvqg/owbdDazplAzBOOvnq4aM3w/edit">PAC and MTE: how they work and how to beat them</a></h2>
+        <p>ARM Pointer Authentication and Memory Tagging Extension internals, known bypass classes, and what they mean for exploitation on Apple Silicon and Android. Co-presented with VRIG mentees.</p>
       </div>
     </div>
   </div>
