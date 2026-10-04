@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oleg Lazari</title>
 <meta name="description" content="Oleg Lazari. Vulnerability research, reverse engineering, exploit development.">
+<meta property="og:title" content="Oleg Lazari">
+<meta property="og:description" content="Vulnerability research, reverse engineering, exploit development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oleglazari.sh">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Oleg Lazari">
+<meta name="twitter:description" content="Vulnerability research, reverse engineering, exploit development.">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23e5a00d' font-family='monospace'>&#955;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,11 +133,11 @@
     <div class="entry">
       <span class="entry-id">V8</span><span class="entry-tag">browser exploitation</span>
       <h2>Chrome / V8 n-day exploit chains</h2>
-      <p>Three published writeups + fully reliable PoC chains: <a href="https://issues.chromium.org/issues/40059133">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://issues.chromium.org/issues/415849508">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://issues.chromium.org/issues/421529498">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
+      <p>Three published writeups + fully reliable PoC chains: <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
     </div>
 
     <div class="entry">
-      <span class="entry-id">FuzzillAI</span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
+      <span class="entry-id"><a href="https://github.com/ol2764RIT/FuzzillAI">FuzzillAI</a></span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
       <h2>Distributed, adaptive fuzzing framework</h2>
       <p>10+ node distributed fuzzer, PostgreSQL-backed corpus sync. Thompson Sampling for mutator selection: ~35% faster coverage growth vs static weights. Coverage plateau detection with ML-based corpus generation. Turned up undocumented V8 JIT optimization flaws.</p>
       <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
@@ -187,10 +195,38 @@
   </div>
 
   <div class="section">
+    <div class="section-hd">talks</div>
+
+    <div class="entry">
+      <span class="entry-id">VRIG</span><span class="entry-tag">OS fundamentals</span>
+      <h2>Operating system internals for VR</h2>
+      <p>Process memory layout, virtual memory, syscall interface. Presented to VRIG members as foundation for kernel-level exploitation.</p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-id">VRIG</span><span class="entry-tag">modern mitigations</span>
+      <h2>PAC and MTE: how they work and how to beat them</h2>
+      <p>ARM Pointer Authentication and Memory Tagging Extension internals, known bypass classes, and what they mean for exploitation on Apple Silicon and Android.</p>
+    </div>
+  </div>
+
+  <div class="section">
     <div class="section-hd">writing</div>
     <ul class="blog-list">
       <li>
-        <span class="desc">Going to write about whatever I'm working on and all my ideas. Nothing here yet.</span>
+        <span class="date">2025-09-25</span>
+        <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068: V8 WASM/JS null type confusion</a>
+      </li>
+      <li>
+        <span class="date">2025-09-25</span>
+        <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419: V8 StoreStoreElimination (ITW)</a>
+      </li>
+      <li>
+        <span class="date">2025-09-25</span>
+        <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959: Wasm type canonicalization + birthday attack</a>
+      </li>
+      <li>
+        <span class="desc">Going to write about whatever I'm working on and all my ideas.</span>
       </li>
     </ul>
   </div>
