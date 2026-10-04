@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 - Oleg Lazari</title>
+<meta name="theme-color" content="#245EDC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230055EA'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23fff' font-family='monospace'>&#955;</text></svg>">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;font:13px/1.6 Tahoma,Geneva,sans-serif;color:#000;
+    display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(ellipse 900px 220px at 12% 22%,rgba(255,255,255,0.35) 0%,transparent 60%),
+      radial-gradient(ellipse 550px 160px at 52% 16%,rgba(255,255,255,0.3) 0%,transparent 60%),
+      radial-gradient(ellipse 380px 140px at 82% 26%,rgba(255,255,255,0.2) 0%,transparent 60%),
+      linear-gradient(to bottom,
+        #245EDC 0%,#3674E0 10%,#5A9AEE 20%,#78B4F0 30%,
+        #58A032 38%,#4B8F28 45%,#3D7A20 55%,#4B8F28 65%,#58A032 80%,#4B8F28 100%);
+    background-attachment:fixed;
+  }
+  ::selection{background:#3399FF;color:#fff}
+
+  .dialog{
+    background:#ECE9D8;border:2px solid #0055EA;
+    border-radius:8px 8px 0 0;
+    box-shadow:3px 4px 14px rgba(0,0,0,0.4);
+    max-width:440px;width:calc(100% - 32px);
+  }
+  .dialog-title{
+    background:linear-gradient(180deg,
+      #0997FF 0%,#0A5AE6 3%,#0F6AFF 5%,
+      #0957D4 8%,#0650CC 25%,#0349C1 50%,
+      #0344BA 75%,#0553CE 92%,#066AE8 100%);
+    padding:3px 4px 3px 8px;display:flex;align-items:center;min-height:28px;
+    border-radius:8px 8px 0 0;
+  }
+  .dialog-title-text{flex:1;color:#fff;font:bold 13px Tahoma,Geneva,sans-serif;
+    text-shadow:1px 1px 2px rgba(0,0,50,0.6)}
+  .dialog-close{width:21px;height:21px;border-radius:3px;
+    font-size:14px;line-height:21px;text-align:center;color:#fff;cursor:default;
+    background:linear-gradient(180deg,#C42B17 0%,#B01A08 50%,#901508 100%);
+    border:1px solid #A01A10}
+
+  .dialog-body{padding:20px 24px;display:flex;gap:16px;align-items:flex-start}
+  .dialog-icon{flex-shrink:0;width:32px;height:32px}
+  .dialog-msg{flex:1}
+  .dialog-msg p{margin-bottom:10px;font-size:13px;line-height:1.5}
+  .dialog-msg .code{font-size:12px;color:#555;margin-bottom:14px}
+
+  .dialog-buttons{padding:0 24px 18px;display:flex;gap:8px;justify-content:center}
+  .xp-btn-action{
+    background:linear-gradient(180deg,#fff 0%,#ECE9D8 40%,#D6D2C2 100%);
+    border:2px solid #003399;border-radius:3px;
+    padding:4px 24px;font:13px Tahoma,Geneva,sans-serif;
+    color:#000;cursor:pointer;min-width:80px}
+  .xp-btn-action:hover{background:linear-gradient(180deg,#fff 0%,#E8E4D4 40%,#CCC8B8 100%)}
+  .xp-btn-action:active{background:#D6D2C2}
+  a.xp-btn-action{text-decoration:none;text-align:center;display:inline-block}
+</style>
+</head>
+<body>
+
+<div class="dialog">
+  <div class="dialog-title">
+    <span class="dialog-title-text">oleglazari.sh</span>
+    <span class="dialog-close" aria-hidden="true">&#215;</span>
+  </div>
+  <div class="dialog-body">
+    <svg class="dialog-icon" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#D42020" stroke="#900" stroke-width="1"/>
+      <text x="16" y="23" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold" font-family="Tahoma,sans-serif">X</text>
+    </svg>
+    <div class="dialog-msg">
+      <p>This program has performed an illegal operation and will be shut down.</p>
+      <p class="code">EXPLORER caused a 404 (page not found) in module OLEGLAZARI.SH at 0028:C0DE0404.</p>
+      <p>If the problem persists, go back to the desktop.</p>
+    </div>
+  </div>
+  <div class="dialog-buttons">
+    <a href="/" class="xp-btn-action">Close</a>
+    <a href="/blog" class="xp-btn-action">Details</a>
+  </div>
+</div>
+
+</body>
+</html>
