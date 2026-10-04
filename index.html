@@ -41,9 +41,12 @@
   #boot.done{opacity:0;pointer-events:none;transition:opacity .6s}
   .no-js #boot{display:none}
 
-  .desktop{padding:20px 16px;max-width:880px;margin:0 auto}
+  .desktop{padding:20px 16px;max-width:1400px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px;align-items:start}
 
-  .win{margin-bottom:18px;border-radius:8px 8px 0 0;
+  .win-full{grid-column:1/-1}
+
+  .win{border-radius:8px 8px 0 0;
     box-shadow:2px 3px 10px rgba(0,0,0,0.35);overflow:hidden}
   .win-title{
     background:linear-gradient(180deg,
@@ -120,7 +123,7 @@
 
   @media(prefers-reduced-motion:reduce){#boot{display:none}}
   @media(max-width:600px){
-    .desktop{padding:8px}
+    .desktop{padding:8px;grid-template-columns:1fr}
     .win-body{padding:12px}
     .tb-links{display:none}
     .win-title-text{font-size:12px}
@@ -133,7 +136,7 @@
 
 <div class="desktop">
 
-  <div class="win">
+  <div class="win win-full">
     <div class="win-title">
       <span class="win-title-text">about.txt - Notepad</span>
       <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
