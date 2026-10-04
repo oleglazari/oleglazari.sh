@@ -3,345 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oleg Lazari: Vulnerability Research</title>
-<meta name="description" content="Oleg Lazari: vulnerability research, reverse engineering, exploit development.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23090c12'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23f0b429' font-family='monospace'>&#955;</text></svg>">
+<title>Oleg Lazari</title>
+<meta name="description" content="Oleg Lazari. Vulnerability research, reverse engineering, exploit development.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23e5a00d' font-family='monospace'>&#955;</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#090c12; --bg-2:#0e131b; --rule:#1a212c; --rule-hi:#283241;
-    --ink:#eceae3; --dim:#8b95a3; --faint:#7d8694; --ghost:#2a323d;
-    --amber:#f0b429; --amber-2:#7a5c16; --amber-glow:rgba(240,180,41,.08);
-    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-    box-sizing:border-box;
-    padding-top:env(safe-area-inset-top,0); padding-bottom:env(safe-area-inset-bottom,0);
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-padding-top:2rem}
+  body{
+    background:#111;color:#ccc;
+    font:16px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased;padding:0 16px;
   }
-  *,*::before,*::after{box-sizing:inherit}
-  html{scroll-padding-top:2rem;-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);
-       font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:#e5a00d;color:#111}
+  a{color:#e5a00d;text-decoration:none}
+  a:hover{text-decoration:underline}
 
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-    background:linear-gradient(var(--bg-2) 1px,transparent 1px) 0 0/100% 2.2rem;
-    -webkit-mask-image:linear-gradient(transparent,#000 6rem);mask-image:linear-gradient(transparent,#000 6rem)}
+  #boot{position:fixed;inset:0;z-index:50;background:#111;overflow-y:auto;
+    padding:24px 20px;font-size:13px;line-height:1.8;color:#777}
+  #boot .ok{color:#6a2}
+  #boot .w{color:#e5a00d}
+  #boot .e{color:#c44}
+  #boot .h{color:#aaa}
+  #boot.done{opacity:0;pointer-events:none;transition:opacity .4s}
 
-  #stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  #stars .s{position:absolute;border-radius:50%;background:#c8c4b8}
-  @keyframes twinkle{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * 0.2)}}
+  .site{max-width:700px;margin:0 auto;padding:80px 0 60px}
+  h1{font-size:28px;font-weight:700;color:#eee;margin-bottom:4px}
+  .sub{color:#888;font-size:14px;margin-bottom:32px}
+  .bio{color:#aaa;font-size:15px;margin-bottom:48px;max-width:600px}
+  .bio p{margin-bottom:12px}
 
-  .wrap{position:relative;z-index:1;max-width:60rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
-  a{color:var(--amber);text-decoration:none}
-  a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-  a:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
-  ::selection{background:rgba(240,180,41,.25);color:#fff}
+  .hex{font-size:12px;color:#555;margin-bottom:48px;white-space:pre;overflow-x:auto}
+  .hex .h{color:#e5a00d}
 
-  #boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:flex-start;
-    justify-content:flex-start;font-family:var(--mono);font-size:13px;color:var(--faint);
-    padding:clamp(1.5rem,4vh,3rem) clamp(1rem,3vw,2rem)}
-  #boot .log{width:100%;white-space:pre-wrap;line-height:1.85}
-  #boot .log .ts{color:var(--ghost)}
-  #boot .log .ok{color:#6fae5e}
-  #boot .log .warn{color:var(--amber)}
-  #boot .log .sys{color:var(--dim)}
-  #boot .log .mod{color:var(--amber)}
-  #boot.done{opacity:0;transition:opacity .5s ease;pointer-events:none}
+  .links{font-size:14px;color:#888;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:6px 20px}
 
-  header.hero{padding:clamp(5rem,13vh,9rem) 0 clamp(2.5rem,7vw,4rem);min-height:86vh;
-    display:flex;flex-direction:column;justify-content:center}
-  .tag{font-size:13px;color:var(--faint);margin-bottom:1.5rem}
-  h1{font-weight:700;font-size:clamp(2.4rem,9vw,5.2rem);line-height:.98;
-     letter-spacing:-.02em;margin:0 0 1.1rem;color:var(--ink);word-break:break-word;min-height:1em}
-  h1 .cursor{display:inline-block;width:.55ch;background:var(--amber);color:transparent;
-    animation:blink 1.05s steps(1) infinite;margin-left:.06em}
-  @keyframes blink{50%{opacity:0}}
-  .role{font-size:clamp(1.05rem,3.2vw,1.35rem);color:var(--dim);font-weight:500;margin:0 0 1.6rem;max-width:42ch;min-height:1.6em}
-  .hero p{color:var(--dim);max-width:56ch;font-size:15px;margin:.2rem 0}
-  .hex{font-size:clamp(10px,2.2vw,13px);line-height:1.95;color:var(--faint);
-    margin:2.4rem 0 0;white-space:pre;overflow-x:auto;padding-bottom:.5rem}
-  .hex .hl{color:var(--amber)} .hex .asc{color:var(--dim)}
-  .hex .byte{opacity:0} .hex.stream .byte{animation:byteIn .02s linear forwards}
-  @keyframes byteIn{to{opacity:1}}
-  .meta{font-size:13px;color:var(--faint);margin-top:2rem;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
-  .meta a{color:var(--dim)} .meta a:hover{color:var(--amber)}
+  .section{border-top:1px solid #222;padding:32px 0}
+  .section-hd{font-size:12px;color:#e5a00d;margin-bottom:20px;text-transform:uppercase;letter-spacing:.05em}
 
-  .seg{display:grid;grid-template-columns:8.5rem 1fr;border-top:1px solid var(--rule);scroll-margin-top:3rem}
-  .seg:last-of-type{border-bottom:1px solid var(--rule)}
-  .seg__addr{font-size:12px;color:var(--faint);padding:2rem .9rem 2rem 0;
-    text-align:right;border-right:1px solid var(--rule);user-select:none;white-space:nowrap;position:sticky;top:0;align-self:start}
-  .seg__addr .nm{color:var(--amber);display:block} .seg__addr .of{display:block;margin-top:.3rem;color:var(--ghost)}
-  .seg__body{padding:2rem 0 2.4rem clamp(1.1rem,3.5vw,2.4rem);min-width:0}
-  @media(max-width:640px){
-    .seg{grid-template-columns:3.2rem 1fr}
-    .seg__addr{padding:1.4rem .55rem 1.4rem 0;position:static}
-    .seg__addr .of{display:none}
-    .seg__addr .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px}
-    .seg__body{padding-left:1rem}
-  }
-  .lbl{font-size:14px;color:var(--dim);margin:0 0 1.3rem;font-weight:400;min-height:1.2em}
-  .lbl .c{color:var(--amber-2)}
-  h2{font-size:1rem;font-weight:600;margin:0 0 .3rem;color:var(--ink)}
-  p{margin:.5rem 0;color:var(--dim);max-width:64ch}
-  em{color:var(--ink);font-style:normal;font-weight:500}
+  .entry{margin-bottom:24px}
+  .entry:last-child{margin-bottom:0}
+  .entry-id{font-size:13px;color:#e5a00d}
+  .entry-tag{font-size:12px;color:#666;margin-left:8px}
+  h2{font-size:15px;font-weight:500;color:#ddd;margin:2px 0 4px}
+  .entry p{font-size:14px;color:#999;max-width:580px}
 
-  .rec{border-top:1px solid var(--rule);padding:1.3rem 0}
-  .rec:first-of-type{border-top:none;padding-top:0}
-  .rec:hover{background:linear-gradient(90deg,var(--amber-glow),transparent)}
-  .rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .9rem;margin-bottom:.35rem}
-  .rid{font-size:13px;color:var(--amber)}
-  .rcls{font-size:12px;color:var(--faint);border:1px solid var(--rule-hi);padding:.1rem .5rem;border-radius:2px}
-  .rec h2{font-size:1rem} .rec p{margin:.4rem 0 0;font-size:15px}
+  .tools li{font-size:14px;color:#999;margin-bottom:6px;list-style:none}
+  .tools em{color:#ddd;font-style:normal}
 
-  ul.k{list-style:none;padding:0;margin:.5rem 0 0}
-  ul.k li{position:relative;padding-left:1.5rem;color:var(--dim);margin:.6rem 0;font-size:15px}
-  ul.k li::before{content:"0x";position:absolute;left:0;color:var(--amber-2);font-size:13px}
-  .chips{font-size:13px;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
-  .chips span{border:1px solid var(--rule);padding:.1rem .5rem;border-radius:2px;color:var(--faint)}
+  .blog-list{list-style:none}
+  .blog-list li{margin-bottom:16px}
+  .blog-list .date{font-size:12px;color:#666;display:block}
+  .blog-list a{font-size:15px;color:#ddd}
+  .blog-list a:hover{color:#e5a00d}
+  .blog-list .desc{font-size:14px;color:#888;margin-top:2px}
 
-  .blog-list{list-style:none;padding:0;margin:.5rem 0 0}
-  .blog-list li{border-top:1px solid var(--rule);padding:1rem 0}
-  .blog-list li:first-child{border-top:none;padding-top:0}
-  .blog-list .bl-date{font-size:12px;color:var(--faint);display:block;margin-bottom:.3rem}
-  .blog-list a{font-size:15px;color:var(--ink);font-weight:500}
-  .blog-list a:hover{color:var(--amber)}
-  .blog-list .bl-desc{font-size:14px;color:var(--dim);margin:.3rem 0 0;max-width:56ch}
+  .chips{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .chips span{border:1px solid #333;padding:1px 6px;color:#777;border-radius:2px}
 
-  footer{padding:3rem 0 4rem;font-size:12px;color:var(--faint);
-    display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between}
-  footer a{color:var(--dim)}
+  footer{border-top:1px solid #222;padding:32px 0;font-size:12px;color:#555;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+  footer a{color:#777}
 
-  .rv{opacity:0}.rv.in{opacity:1;transition:opacity .5s ease}
-  @media(prefers-reduced-motion:reduce){
-    .rv{opacity:1!important}.hex .byte{opacity:1!important;animation:none!important}
-    #boot{display:none}h1 .cursor{animation:none}
-    #stars .s{animation:none!important}
+  @media(prefers-reduced-motion:reduce){#boot{display:none}}
+  @media(max-width:600px){
+    .site{padding:40px 0 40px}
+    h1{font-size:22px}
   }
 </style>
 </head>
 <body>
 
-<div id="stars" aria-hidden="true"></div>
+<div id="boot"><pre id="log"></pre></div>
 
-<div id="boot" aria-hidden="true"><div class="log" id="bootlog"></div></div>
+<div class="site">
+  <h1>Oleg Lazari</h1>
+  <div class="sub">vulnerability research / reverse engineering / exploit dev</div>
 
-<div class="wrap">
-  <header class="hero">
-    <div class="tag">oleglazari.sh</div>
-    <h1><span id="name" data-final="Oleg Lazari">Oleg Lazari</span><span class="cursor">_</span></h1>
-    <p class="role" id="role" data-final="vulnerability research &#xB7; reverse engineering &#xB7; exploit dev">vulnerability research &middot; reverse engineering &middot; exploit dev</p>
-    <p>I find memory-corruption bugs in real software and write exploits for them.</p>
-    <p>Security researcher. Binary analysis, coverage-guided fuzzing, mobile exploitation. BS Cybersecurity at RIT, class of 2027.</p>
+  <div class="bio">
+    <p>I break software and figure out why it broke. Mostly memory corruption: writing fuzzers, triaging crashes, building exploits. Right now I'm spending most of my time on userland bugs, kernel research, and mobile targets.</p>
+    <p>I co-lead the Vulnerability Research Interest Group at RITSEC. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
+    <p>BS Cybersecurity at RIT, class of 2027. Based in Glen Burnie, MD.</p>
+  </div>
 
-    <pre class="hex" id="hex" aria-label="probe. break. prove.">00000000  <span class="byte hl">70</span> <span class="byte hl">72</span> <span class="byte hl">6f</span> <span class="byte hl">62</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">62</span>  <span class="byte hl">72</span> <span class="byte hl">65</span> <span class="byte hl">61</span> <span class="byte hl">6b</span> <span class="byte">2e</span> <span class="byte">20</span> <span class="byte hl">70</span> <span class="byte hl">72</span>   <span class="byte asc">|probe. b reak. pr|</span>
-00000010  <span class="byte hl">6f</span> <span class="byte hl">76</span> <span class="byte hl">65</span> <span class="byte">2e</span> <span class="byte">0a</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>  <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span> <span class="byte">00</span>   <span class="byte asc">|ove.____ ________|</span></pre>
+  <pre class="hex"><span class="h">70 72 6f 62 65</span> 2e 20 <span class="h">62 72 65 61 6b</span> 2e 20 <span class="h">70 72</span>  |probe. break. pr|
+<span class="h">6f 76 65</span> 2e 0a 00 00 00 00 00 00 00 00 00 00 00  |ove..............|</pre>
 
-    <nav class="meta">
-      <a href="https://github.com/ol2764RIT">github/ol2764RIT</a>
-      <a href="mailto:lazarioleg97@gmail.com">lazarioleg97@gmail.com</a>
-      <span>Glen Burnie, MD</span>
-    </nav>
-  </header>
+  <div class="links">
+    <a href="https://github.com/ol2764RIT">github</a>
+    <a href="mailto:lazarioleg97@gmail.com">email</a>
+  </div>
 
-  <section class="seg" id="whoami">
-    <div class="seg__addr"><span class="nm">.text</span><span class="of">0x0040</span></div>
-    <div class="seg__body">
-      <p class="lbl rv"><span class="c">$</span> <span class="scramble" data-final="whoami">whoami</span></p>
-      <p>I work bugs end to end. Write the harness, triage the crash, reverse whatever I need to until the root cause makes sense, build a PoC that lands reliably. Most of my time right now goes to userland memory corruption, kernel research, and mobile.</p>
-      <p>I co-lead the Vulnerability Research Interest Group at RITSEC. Right now we're studying how to fuzz XNU.</p>
+  <div class="section">
+    <div class="section-hd">vulnerabilities</div>
+
+    <div class="entry">
+      <span class="entry-id">CVE-2026-30409</span><span class="entry-tag">CRoaring / int underflow -> OOB read</span>
+      <h2>Out-of-bounds read in bitmap serialization</h2>
+      <p>Integer underflow in bitmap serialization -> out-of-bounds read. Found it with structure-aware LibFuzzer harnesses at 90%+ coverage. Coordinated disclosure.</p>
     </div>
-  </section>
 
-  <section class="seg" id="vulns">
-    <div class="seg__addr"><span class="nm">.vulns</span><span class="of">0x00a0</span></div>
-    <div class="seg__body">
-      <p class="lbl rv"><span class="c">//</span> <span class="scramble" data-final="disclosed vulnerabilities">disclosed vulnerabilities</span></p>
-      <div class="rec">
-        <div class="rhead"><span class="rid">CVE-2026-30409</span><span class="rcls">CRoaring &middot; int underflow &rarr; OOB read</span></div>
-        <h2>Out-of-bounds read in bitmap serialization</h2>
-        <p>Integer underflow in bitmap serialization that causes an out-of-bounds read. I wrote structure-aware LibFuzzer harnesses to find it, got to 90%+ coverage on the target. Coordinated disclosure.</p>
-      </div>
-      <div class="rec">
-        <div class="rhead"><span class="rid">DjVuLibre</span><span class="rcls">heap overflow + UAF &middot; RCE-class</span></div>
-        <h2>Heap buffer overflow &amp; use-after-free chain</h2>
-        <p>Both bugs are RCE-class. Found them through coverage-guided fuzzing under tight resource constraints.</p>
-      </div>
-      <div class="rec">
-        <div class="rhead"><span class="rid">Linux &middot; ksmbd</span><span class="rcls">heap over-read + UAF write</span></div>
-        <h2>In-kernel SMB server memory-safety bugs</h2>
-        <p>Found heap over-reads and a use-after-free write in ksmbd using custom syzkaller definitions and source-level review.</p>
-      </div>
+    <div class="entry">
+      <span class="entry-id">DjVuLibre</span><span class="entry-tag">heap overflow + UAF / RCE-class</span>
+      <h2>Heap buffer overflow &amp; use-after-free chain</h2>
+      <p>Both RCE-class. Coverage-guided fuzzing on a shoestring.</p>
     </div>
-  </section>
 
-  <section class="seg" id="research">
-    <div class="seg__addr"><span class="nm">.research</span><span class="of">0x0160</span></div>
-    <div class="seg__body">
-      <p class="lbl rv"><span class="c">//</span> <span class="scramble" data-final="selected work">selected work</span></p>
-      <div class="rec">
-        <div class="rhead"><span class="rid">V8</span><span class="rcls">browser exploitation</span></div>
-        <h2>Chrome / V8 n-day exploit chains</h2>
-        <p>Three full exploit chains for V8 CVEs, each with a writeup. Type confusion through sandbox escape to code execution. Each one meant reversing TurboFan/Maglev internals, GC behavior, and JSPI stack switching to really understand the primitives.</p>
-      </div>
-      <div class="rec">
-        <div class="rhead"><span class="rid">FuzzillAI</span><span class="rcls">fuzzing infrastructure</span></div>
-        <h2>Distributed, adaptive fuzzing framework</h2>
-        <p>Distributed fuzzing setup: 10+ nodes with PostgreSQL-backed corpus sync. Uses Thompson Sampling to pick mutators, which gets about 35% faster coverage growth compared to static weights. Also built coverage-plateau detection with ML-based corpus generation. Turned up some V8 JIT behavior that wasn't documented anywhere.</p>
-        <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
-      </div>
-      <div class="rec">
-        <div class="rhead"><span class="rid">RE tooling</span><span class="rcls">automation</span></div>
-        <h2>Headless Ghidra analysis pipeline</h2>
-        <p>RE pipeline built on headless Ghidra. Extracts CFGs and decompiler output, then runs a local LLaMA to recover function signatures. I've used it across ICS firmware images with automated symbol annotation.</p>
-      </div>
+    <div class="entry">
+      <span class="entry-id">Linux / ksmbd</span><span class="entry-tag">heap over-read + UAF write</span>
+      <h2>In-kernel SMB server memory-safety bugs</h2>
+      <p>Heap over-reads and a UAF write in ksmbd. Custom syzkaller definitions + source review.</p>
     </div>
-  </section>
+  </div>
 
-  <section class="seg" id="toolchain">
-    <div class="seg__addr"><span class="nm">.toolchain</span><span class="of">0x0240</span></div>
-    <div class="seg__body">
-      <p class="lbl rv"><span class="c">//</span> <span class="scramble" data-final="working set">working set</span></p>
-      <ul class="k">
-        <li><em>Reverse engineering</em>: Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
-        <li><em>Fuzzing &amp; analysis</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, sanitizers, Valgrind</li>
-        <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
-        <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 assembly</li>
-        <li><em>Low-level / hardware</em>: eBPF, Linux kernel, UART/SPI/I2C, JTAG, firmware</li>
-      </ul>
-    </div>
-  </section>
+  <div class="section">
+    <div class="section-hd">research</div>
 
-  <section class="seg" id="blog">
-    <div class="seg__addr"><span class="nm">.blog</span><span class="of">0x0320</span></div>
-    <div class="seg__body">
-      <p class="lbl rv"><span class="c">//</span> <span class="scramble" data-final="writing">writing</span></p>
-      <ul class="blog-list">
-        <li>
-          <span class="bl-date">coming soon</span>
-          <span style="font-size:14px;color:var(--dim)">Posts on exploit development, fuzzing, and whatever else I feel like writing about.</span>
-        </li>
-      </ul>
+    <div class="entry">
+      <span class="entry-id">V8</span><span class="entry-tag">browser exploitation</span>
+      <h2>Chrome / V8 n-day exploit chains</h2>
+      <p>Wrote three end-to-end exploit chains for V8 CVEs. Type confusion -> sandbox escape -> code exec. Had to reverse TurboFan/Maglev, GC internals, and JSPI stack switching for each one.</p>
     </div>
-  </section>
+
+    <div class="entry">
+      <span class="entry-id">FuzzillAI</span><span class="entry-tag">fuzzing infrastructure</span>
+      <h2>Distributed, adaptive fuzzing framework</h2>
+      <p>10+ node distributed fuzzer with PostgreSQL corpus sync. Thompson Sampling for mutator selection, ~35% faster coverage vs static weights. Turned up undocumented V8 JIT behavior.</p>
+      <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
+    </div>
+
+    <div class="entry">
+      <span class="entry-id">RE tooling</span><span class="entry-tag">automation</span>
+      <h2>Headless Ghidra analysis pipeline</h2>
+      <p>Headless Ghidra pipeline that pulls CFGs/decompiler output and uses local LLaMA for function signature recovery. Ran it on ICS firmware.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-hd">tools</div>
+    <ul class="tools">
+      <li><em>RE</em>: Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
+      <li><em>Fuzzing</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, sanitizers, Valgrind</li>
+      <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape</li>
+      <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 asm</li>
+      <li><em>Low-level</em>: eBPF, Linux kernel, UART/SPI/I2C, JTAG, firmware</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-hd">writing</div>
+    <ul class="blog-list">
+      <li>
+        <span class="desc">I'll write about exploit dev, fuzzing, and whatever else. Nothing here yet.</span>
+      </li>
+    </ul>
+  </div>
 
   <footer>
     <span>oleglazari.sh</span>
-    <span><a href="https://github.com/ol2764RIT">github</a> &middot; <a href="mailto:lazarioleg97@gmail.com">email</a></span>
+    <span><a href="https://github.com/ol2764RIT">github</a> / <a href="mailto:lazarioleg97@gmail.com">email</a></span>
   </footer>
 </div>
 
 <script>
 (function(){
-  "use strict";
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var CH = "ABCDEF0123456789!<>-_\\/[]{}=+*^?#@%&";
-  function rc(){return CH[Math.floor(Math.random()*CH.length)];}
-
-  // starfield
-  (function(){
-    var el=document.getElementById("stars");
-    if(!el)return;
-    for(var i=0;i<140;i++){
-      var d=document.createElement("div");
-      d.className="s";
-      var size=Math.random()<0.12?2:1;
-      var o=(0.1+Math.random()*0.5).toFixed(2);
-      d.style.cssText="width:"+size+"px;height:"+size+"px;left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;opacity:"+o;
-      if(Math.random()<0.18){
-        d.style.setProperty("--o",o);
-        d.style.animation="twinkle "+(3+Math.random()*5).toFixed(1)+"s ease-in-out infinite";
-        d.style.animationDelay=(Math.random()*6).toFixed(1)+"s";
-      }
-      el.appendChild(d);
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var el=document.getElementById("boot"),log=document.getElementById("log");
+  var L=[
+"[    0.000000] Linux version 6.8.0-oleg (oleg@workstation) (gcc 13.2.0) #1 SMP PREEMPT_DYNAMIC",
+"[    0.000000] Command line: BOOT_IMAGE=/vmlinuz root=/dev/nvme0n1p2 ro quiet loglevel=4",
+"[    0.000000] BIOS-provided physical RAM map:",
+"[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable",
+"[    0.000000] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff] reserved",
+"[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x00000004bfffffff] usable",
+"[    0.000000] NX (Execute Disable) protection: active",
+"[    0.000000] SMAP (Supervisor Mode Access Prevention): active",
+"[    0.000000] SMEP (Supervisor Mode Execution Prevention): active",
+"[    0.000000] extended physical RAM map:",
+"[    0.000000]  reserve setup_data: [mem 0x0000000000000000-0x000000000009ffff] usable",
+"[    0.000000] last_pfn = 0x4c0000 max_arch_pfn = 0x400000000",
+"[    0.001204] x86/fpu: x87 FPU on board",
+"[    0.001204] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'",
+"[    0.001204] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'",
+"[    0.001204] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'",
+"[    0.003100] DMAR: IOMMU enabled",
+"[    0.005800] Freeing SMP alternatives memory: 44K",
+"[    0.009142] Memory: 16344480K/16777216K available (14336K kernel code, 2048K rwdata, 8192K rodata)",
+"[    0.009142] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1",
+"[    0.012001] rcu: Hierarchical RCU implementation.",
+"[    0.014220] rcu:     RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=8.",
+"[    0.018400] Spectre V1 : Mitigation: usercopy/swapgs barriers",
+"[    0.018400] Spectre V2 : Mitigation: Enhanced / Automatic IBRS",
+"[    0.018400] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch",
+"[    0.018400] Spectre BHI: BHI mitigation: SW loop, KVM: SW loop",
+"[    0.021700] Retbleed  : Mitigation: Enhanced IBRS",
+"[    0.025000] pid_max: default: 32768 minimum: 301",
+"[    0.028300] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor",
+"[    0.031400] Mount-cache hash table entries: 65536",
+"[    0.034200] Last longest-level cache (LLC) shared by CPU threads: 0-7",
+"[    0.037600] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6)",
+"[    0.040100] Performance Events: PEBS fmt4+-baseline, 32-deep LBR, Intel PMU driver.",
+"[    0.043200] ACPI: SSDT 0x00000000BFEF0000 000614 (v02 INTEL CpuSsdt)",
+"[    0.046800] KASAN: initialized shadow memory [0xdffffc0000000000-0xdffffc3fffffffff]",
+"[    0.049900] NET: Registered PF_NETLINK/PF_ROUTE protocol family",
+"[    0.052100] NET: Registered PF_INET protocol family",
+"[    0.055400] PCI: Using configuration type 1 for base access",
+"[    0.058200] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x21c3677ecbe",
+"[    0.061800] ACPI: Added _OSI(Module Device) _OSI(Processor Device) _OSI(3.0 _SCP Extensions)",
+"[    0.065100] ACPI: EC: interrupt mode.",
+"[    0.068700] pci 0000:00:02.0: [8086:9a49] type 00 class 0x030000",
+"[    0.072400] pci 0000:01:00.0: [10de:2520] type 00 class 0x030200",
+"[    0.075100] nvme nvme0: pci function 0000:04:00.0",
+"[    0.078300] nvme nvme0: 8/0/0 default/read/poll queues",
+"[    0.081600] nvme nvme0: Identified 1 namespace(s)",
+"[    0.084200]  nvme0n1: p1 p2 p3",
+"[    0.087100] EXT4-fs (nvme0n1p2): mounted filesystem with ordered data mode.",
+"[    0.090400] initramfs: loading modules",
+"[    0.093800] Loading segment <span class='w'>.text</span> ............. <span class='ok'>ok</span>",
+"[    0.096200] Loading segment <span class='w'>.vulns</span> ............ <span class='ok'>ok</span>",
+"[    0.098700] Loading segment <span class='w'>.research</span> ........ <span class='ok'>ok</span>",
+"[    0.101200] Loading segment <span class='w'>.toolchain</span> ....... <span class='ok'>ok</span>",
+"[    0.103800] Loading segment <span class='w'>.blog</span> ............ <span class='ok'>ok</span>",
+"[    0.106400] ASLR: randomizing layout, base: 0x7f4a2c000000",
+"[    0.109000] Stack canary: initialized",
+"[    0.111600] <span class='w'>fuzzer</span>: AFL++ harness standing by",
+"[    0.114200] <span class='w'>ghidra</span>: headless analysis pipeline loaded",
+"[    0.116800] <span class='w'>syzkaller</span>: XNU definitions loaded",
+"[    0.119400] <span class='w'>pwntools</span>: context(arch='amd64', os='linux')",
+"[    0.122000] All segments mapped. Entry point: <span class='w'>_start</span>",
+"[    0.124600] <span class='h'>oleglazari.sh ready</span>",
+  ];
+  var i=0;
+  (function next(){
+    if(i<L.length){
+      log.innerHTML+=(i?"\n":"")+L[i];i++;
+      el.scrollTop=el.scrollHeight;
+      setTimeout(next,30+Math.random()*50);
+    }else{
+      setTimeout(function(){el.classList.add("done")},500);
     }
   })();
-
-  function scramble(el, finalText, dur, done){
-    if(reduce){el.textContent=finalText;if(done)done();return;}
-    var start=performance.now(), n=finalText.length;
-    function frame(t){
-      var p=Math.min(1,(t-start)/dur), locked=Math.floor(p*n), out="";
-      for(var i=0;i<n;i++){
-        var ch=finalText[i];
-        if(ch===" "){out+=" ";continue;}
-        out += (i<locked) ? ch : rc();
-      }
-      el.textContent=out;
-      if(p<1){requestAnimationFrame(frame);} else {el.textContent=finalText;if(done)done();}
-    }
-    requestAnimationFrame(frame);
-  }
-
-  var bootEl=document.getElementById("boot"), logEl=document.getElementById("bootlog");
-  var lines=[
-    "<span class='ts'>[  0.000000]</span> <span class='sys'>oleglazari.sh kernel: booting</span>",
-    "<span class='ts'>[  0.002014]</span> Command line: BOOT_IMAGE=/vmlinuz root=/dev/sda2 ro quiet",
-    "<span class='ts'>[  0.004201]</span> BIOS-provided physical RAM map:",
-    "<span class='ts'>[  0.004201]</span>  BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable",
-    "<span class='ts'>[  0.004201]</span>  BIOS-e820: [mem 0x0000000100000000-0x00000003ffffffff] usable",
-    "<span class='ts'>[  0.009100]</span> NX (Execute Disable) protection: active",
-    "<span class='ts'>[  0.009100]</span> SMAP (Supervisor Mode Access Prevention): active",
-    "<span class='ts'>[  0.014002]</span> Memory: 16384MB available (14336MB kernel, 2048MB reserved)",
-    "<span class='ts'>[  0.021800]</span> CPU0: x86_64 compatible, mitigations=auto",
-    "<span class='ts'>[  0.028300]</span> Spectre v2 : Mitigation: Enhanced IBRS + IBPB conditional",
-    "<span class='ts'>[  0.028300]</span> Spectre v2 : spectre_v2_user=prctl spectre_bhi=on",
-    "<span class='ts'>[  0.035600]</span> KASAN: initialized shadow memory [0xdffffc0000000000-0xdffffc3fffffffff]",
-    "<span class='ts'>[  0.042100]</span> pid_max: default: 32768 minimum: 301",
-    "<span class='ts'>[  0.048700]</span> <span class='mod'>initramfs</span>: loading modules",
-    "<span class='ts'>[  0.055200]</span> NET: Registered PF_NETLINK/PF_ROUTE protocol family",
-    "<span class='ts'>[  0.062400]</span> Loading segment <span class='warn'>.text</span> ............. <span class='ok'>ok</span>",
-    "<span class='ts'>[  0.069100]</span> Loading segment <span class='warn'>.vulns</span> ............ <span class='ok'>ok</span>",
-    "<span class='ts'>[  0.075800]</span> Loading segment <span class='warn'>.research</span> ........ <span class='ok'>ok</span>",
-    "<span class='ts'>[  0.082500]</span> Loading segment <span class='warn'>.toolchain</span> ....... <span class='ok'>ok</span>",
-    "<span class='ts'>[  0.089200]</span> Loading segment <span class='warn'>.blog</span> ............ <span class='ok'>ok</span>",
-    "<span class='ts'>[  0.096000]</span> ASLR: randomizing layout, base: 0x7f4a2c000000",
-    "<span class='ts'>[  0.102800]</span> Stack canary: initialized",
-    "<span class='ts'>[  0.109400]</span> <span class='mod'>fuzzer</span>: AFL++ harness standing by",
-    "<span class='ts'>[  0.116100]</span> <span class='mod'>ghidra</span>: headless analysis pipeline loaded",
-    "<span class='ts'>[  0.122700]</span> <span class='mod'>syzkaller</span>: XNU definitions loaded",
-    "<span class='ts'>[  0.129400]</span> All segments mapped. Entry point: <span class='warn'>_start</span>",
-    "<span class='ts'>[  0.136000]</span> <span class='sys'>oleglazari.sh ready</span>"
-  ];
-  function runBoot(cb){
-    if(reduce){bootEl.classList.add("done");cb();return;}
-    var i=0;
-    (function next(){
-      if(i<lines.length){
-        logEl.innerHTML += (i?"\n":"") + lines[i]; i++;
-        setTimeout(next, 50 + Math.random()*70);
-      } else {
-        setTimeout(function(){ bootEl.classList.add("done"); setTimeout(cb,420); }, 400);
-      }
-    })();
-  }
-
-  function heroReveal(){
-    var nameEl=document.getElementById("name"), roleEl=document.getElementById("role");
-    nameEl.textContent="";
-    scramble(nameEl, nameEl.getAttribute("data-final"), 1100, function(){
-      var hex=document.getElementById("hex"), bytes=hex.querySelectorAll(".byte");
-      hex.classList.add("stream");
-      if(!reduce){ bytes.forEach(function(b,idx){ b.style.animationDelay=(idx*16)+"ms"; }); }
-    });
-    setTimeout(function(){
-      scramble(roleEl, roleEl.getAttribute("data-final"), 900);
-    }, 280);
-  }
-
-  function wireScroll(){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          var el=e.target; io.unobserve(el); el.classList.add("in");
-          var s=el.querySelector(".scramble");
-          if(s){ s.textContent=""; scramble(s, s.getAttribute("data-final"), 700); }
-        }
-      });
-    },{threshold:.25});
-    document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
-  }
-
-  window.addEventListener("load",function(){ wireScroll(); runBoot(heroReveal); });
 })();
 </script>
 </body>
