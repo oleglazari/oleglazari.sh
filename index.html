@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -76,6 +76,7 @@
   footer a{color:#777}
 
   @media(prefers-reduced-motion:reduce){#boot{display:none}}
+  .no-js #boot{display:none}
   @media(max-width:600px){
     .site{padding:40px 0 40px}
     h1{font-size:22px}
@@ -239,6 +240,7 @@
 
 <script>
 (function(){
+  document.documentElement.classList.remove("no-js");
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   var el=document.getElementById("boot"),log=document.getElementById("log");
   var L=[
