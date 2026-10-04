@@ -83,7 +83,7 @@
   <div class="sub">vulnerability research / reverse engineering / exploit dev</div>
 
   <div class="bio">
-    <p>Security Researcher at <a href="https://www.yourrii.com/">Research Innovations Inc.</a> Previously at Leidos doing RE tooling and eBPF kernel research. I break software and figure out why it broke: writing fuzzers, triaging crashes, building exploits. Mostly userland memory corruption, kernel stuff, and mobile targets right now.</p>
+    <p>I break software and figure out why it broke: writing fuzzers, triaging crashes, building exploits. Mostly userland memory corruption, kernel stuff, and mobile targets right now.</p>
     <p>I co-lead the <a href="https://www.ritsec.club/">RITSEC</a> Vulnerability Research Interest Group, where I mentor ~7 students on modern mitigations (PAC, MTE) and how to beat them. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
     <p>BS Cybersecurity at RIT, 3.51 GPA, Dean's List. Class of 2027. Glen Burnie, MD.</p>
   </div>
@@ -136,9 +136,15 @@
     </div>
 
     <div class="entry">
-      <span class="entry-id">Leidos</span><span class="entry-tag">RE automation + kernel research</span>
-      <h2>Headless Ghidra pipeline &amp; eBPF research</h2>
-      <p>Automated RE pipeline on headless Ghidra with LLaMA-based function signature recovery. Reverse engineered 4 ICS firmware images (Cisco IOS, Digi Transport, Phoenix Contact), cut manual analysis 70%. Also built eBPF kernel security tooling: process hiding via bpf_probe_read hook interception, syscall table manipulation for stealth/persistence research.</p>
+      <span class="entry-id">RE tooling</span><span class="entry-tag">automation</span>
+      <h2>Headless Ghidra pipeline</h2>
+      <p>Automated RE pipeline on headless Ghidra with LLaMA-based function signature recovery. Ran it on 4 ICS firmware images (Cisco IOS, Digi Transport, Phoenix Contact), cut manual analysis 70%.</p>
+    </div>
+
+    <div class="entry">
+      <span class="entry-id">eBPF</span><span class="entry-tag">kernel research</span>
+      <h2>Kernel stealth/persistence tooling</h2>
+      <p>eBPF-based process hiding via bpf_probe_read hook interception and syscall table manipulation. Built to study stealth/persistence techniques and inform defensive detection.</p>
     </div>
 
     <div class="entry">
