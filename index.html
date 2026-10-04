@@ -12,74 +12,118 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Oleg Lazari">
 <meta name="twitter:description" content="Vulnerability research, reverse engineering, exploit development.">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23e5a00d' font-family='monospace'>&#955;</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#245EDC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230055EA'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23fff' font-family='monospace'>&#955;</text></svg>">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-padding-top:2rem}
+
   body{
-    background:#111;color:#ccc;
-    font:16px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-    -webkit-font-smoothing:antialiased;padding:0 16px;
+    min-height:100vh;font:13px/1.6 Tahoma,Geneva,sans-serif;color:#000;
+    padding:0 0 36px;
+    background:
+      radial-gradient(ellipse 900px 220px at 12% 22%,rgba(255,255,255,0.35) 0%,transparent 60%),
+      radial-gradient(ellipse 550px 160px at 52% 16%,rgba(255,255,255,0.3) 0%,transparent 60%),
+      radial-gradient(ellipse 380px 140px at 82% 26%,rgba(255,255,255,0.2) 0%,transparent 60%),
+      linear-gradient(to bottom,
+        #245EDC 0%,#3674E0 10%,#5A9AEE 20%,#78B4F0 30%,
+        #58A032 38%,#4B8F28 45%,#3D7A20 55%,#4B8F28 65%,#58A032 80%,#4B8F28 100%);
+    background-attachment:fixed;
   }
-  ::selection{background:#e5a00d;color:#111}
-  a{color:#e5a00d;text-decoration:none}
-  a:hover{text-decoration:underline}
 
-  #boot{position:fixed;inset:0;z-index:50;background:#111;overflow-y:auto;
-    padding:24px 20px;font-size:13px;line-height:1.8;color:#777}
-  #boot .ok{color:#6a2}
-  #boot .w{color:#e5a00d}
-  #boot .e{color:#c44}
-  #boot .h{color:#aaa}
-  #boot.done{opacity:0;pointer-events:none;transition:opacity .4s}
+  ::selection{background:#3399FF;color:#fff}
+  a{color:#0066CC}
+  a:hover{color:#003399;text-decoration:underline}
 
-  .site{padding:80px 32px 60px}
-  h1{font-size:28px;font-weight:700;color:#eee;margin-bottom:4px}
-  .sub{color:#888;font-size:14px;margin-bottom:32px}
-  .bio{color:#aaa;font-size:15px;margin-bottom:48px}
-  .bio p{margin-bottom:12px}
+  #boot{position:fixed;inset:0;z-index:100;background:#000;overflow-y:auto;
+    padding:24px 20px;font:14px/1.7 "Lucida Console",Consolas,monospace;color:#aaa}
+  #boot .w{color:#fff}
+  #boot .g{color:#0a0}
+  #boot.done{opacity:0;pointer-events:none;transition:opacity .6s}
+  .no-js #boot{display:none}
 
-  .hex{font-size:12px;color:#555;margin-bottom:48px;white-space:pre;overflow-x:auto}
-  .hex .h{color:#e5a00d}
+  .desktop{padding:20px 16px;max-width:880px;margin:0 auto}
 
-  .links{font-size:14px;color:#888;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:6px 20px}
+  .win{margin-bottom:18px;border-radius:8px 8px 0 0;
+    box-shadow:2px 3px 10px rgba(0,0,0,0.35);overflow:hidden}
+  .win-title{
+    background:linear-gradient(180deg,
+      #0997FF 0%,#0A5AE6 3%,#0F6AFF 5%,
+      #0957D4 8%,#0650CC 25%,#0349C1 50%,
+      #0344BA 75%,#0553CE 92%,#066AE8 100%);
+    padding:3px 4px 3px 8px;display:flex;align-items:center;min-height:28px;
+    border-radius:8px 8px 0 0;
+  }
+  .win-title-text{flex:1;color:#fff;font:bold 13px Tahoma,Geneva,sans-serif;
+    text-shadow:1px 1px 2px rgba(0,0,50,0.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .win-btns{display:flex;gap:2px}
+  .win-btn{width:21px;height:21px;border-radius:3px;
+    font-size:14px;line-height:21px;text-align:center;color:#fff;cursor:default}
+  .win-btn-min,.win-btn-max{
+    background:linear-gradient(180deg,#1556B8 0%,#1050A8 50%,#0D4490 100%);
+    border:1px solid #1050A8}
+  .win-btn-close{
+    background:linear-gradient(180deg,#C42B17 0%,#B01A08 50%,#901508 100%);
+    border:1px solid #A01A10}
 
-  .section{border-top:1px solid #222;padding:32px 0}
-  .section-hd{font-size:12px;color:#e5a00d;margin-bottom:20px;text-transform:uppercase;letter-spacing:.05em}
+  .win-body{background:#ECE9D8;padding:16px;border:2px solid #0055EA;border-top:none}
 
-  .entry{margin-bottom:24px}
-  .entry:last-child{margin-bottom:0}
-  .entry-id{font-size:13px;color:#e5a00d}
-  .entry-tag{font-size:12px;color:#666;margin-left:8px}
-  h2{font-size:15px;font-weight:500;color:#ddd;margin:2px 0 4px}
-  .entry p{font-size:14px;color:#999;max-width:580px}
+  .win-body h1{font:bold 20px Tahoma,Geneva,sans-serif;color:#003399;margin-bottom:2px}
+  .win-body .sub{color:#555;font-size:12px;margin-bottom:16px}
+  .win-body p{margin-bottom:8px;font-size:13px;line-height:1.6}
 
-  .tools li{font-size:14px;color:#999;margin-bottom:6px;list-style:none}
-  .tools em{color:#ddd;font-style:normal}
+  h2{font:bold 14px Tahoma,Geneva,sans-serif;color:#003399;margin:2px 0 4px}
 
-  .blog-list{list-style:none}
-  .blog-list li{margin-bottom:16px}
-  .blog-list .date{font-size:12px;color:#666;display:block}
-  .blog-list a{font-size:15px;color:#ddd}
-  .blog-list a:hover{color:#e5a00d}
-  .blog-list .desc{font-size:14px;color:#888;margin-top:2px}
+  .entry{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #D2CFC0}
+  .entry:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .entry-id{font:bold 12px Tahoma,Geneva,sans-serif;color:#003399}
+  .entry-id a{color:#003399}
+  .entry-tag{font-size:12px;color:#555;margin-left:8px}
+  .entry p{font-size:13px;color:#333}
+
+  .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px}
+
+  .tools{list-style:none}
+  .tools li{font-size:13px;color:#333;margin-bottom:4px}
+  .tools em{font-style:normal;font-weight:bold;color:#003399}
 
   .chips{font-size:12px;display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-  .chips span{border:1px solid #333;padding:1px 6px;color:#777;border-radius:2px}
+  .chips span{background:#D6D2C2;padding:1px 6px;color:#333;border-radius:2px;border:1px solid #B5B2A5}
 
-  footer{border-top:1px solid #222;padding:32px 0;font-size:12px;color:#555;
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
-  footer a{color:#777}
+  .blog-list{list-style:none}
+  .blog-list li{margin-bottom:12px}
+  .blog-list .date{font-size:12px;color:#555;display:block}
+  .blog-list a{font-size:13px;color:#0066CC;font-weight:bold}
+  .blog-list .desc{font-size:13px;color:#555;margin-top:2px}
+
+  .taskbar{position:fixed;bottom:0;left:0;right:0;z-index:40;
+    background:linear-gradient(180deg,#1F66D4 0%,#1050B0 3%,#0D47A1 50%,#0D47A1 97%,#0A3980 100%);
+    height:36px;display:flex;align-items:center;padding:0 4px;
+    border-top:2px solid #4488E8;font:bold 12px Tahoma,Geneva,sans-serif}
+  .start-btn{
+    background:linear-gradient(180deg,#1E6E1A 0%,#1A6216 30%,#165814 60%,#124E10 100%);
+    color:#fff;border:none;border-radius:0 8px 8px 0;
+    padding:2px 12px 2px 6px;height:28px;cursor:default;
+    font:bold 13px Tahoma,Geneva,sans-serif;
+    display:flex;align-items:center;gap:6px;
+    text-shadow:1px 1px 1px rgba(0,0,0,0.4)}
+  .start-flag{display:flex}
+  .start-flag svg{width:18px;height:16px}
+  .tb-links{flex:1;display:flex;gap:3px;margin-left:6px}
+  .tb-link{background:linear-gradient(180deg,#1A4C9A 0%,#153D80 100%);
+    color:#fff;text-decoration:none;padding:2px 10px;height:24px;
+    display:flex;align-items:center;font-size:12px;border:1px solid #1E4E8C;
+    text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
+  .tb-link:hover{background:linear-gradient(180deg,#2060B0 0%,#1A4C9A 100%);text-decoration:none;color:#fff}
+  .tray{margin-left:auto;color:#fff;font:12px Tahoma,Geneva,sans-serif;
+    background:#0D47A1;padding:2px 12px;height:28px;display:flex;align-items:center;
+    border-left:2px solid #1050B0;text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
 
   @media(prefers-reduced-motion:reduce){#boot{display:none}}
-  .no-js #boot{display:none}
   @media(max-width:600px){
-    .site{padding:40px 0 40px}
-    h1{font-size:22px}
+    .desktop{padding:8px}
+    .win-body{padding:12px}
+    .tb-links{display:none}
+    .win-title-text{font-size:12px}
   }
 </style>
 </head>
@@ -87,230 +131,256 @@
 
 <div id="boot"><pre id="log"></pre></div>
 
-<div class="site">
-  <h1>Oleg Lazari</h1>
-  <div class="sub">vulnerability research / reverse engineering / exploit dev</div>
+<div class="desktop">
 
-  <div class="bio">
-    <p>I break software and figure out why it broke: writing fuzzers, triaging crashes, building exploits. Mostly userland memory corruption, kernel stuff, and mobile targets right now.</p>
-    <p>I co-lead the <a href="https://www.ritsec.club/">RITSEC</a> Vulnerability Research Interest Group, where I mentor ~7 students on modern mitigations (PAC, MTE) and how to beat them. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
-    <p>BS Cybersecurity at RIT. Class of 2027. Glen Burnie, MD.</p>
-  </div>
-
-  <pre class="hex"><span class="h">70 72 6f 62 65</span> 2e 20 <span class="h">62 72 65 61 6b</span> 2e 20 <span class="h">70 72</span>  |probe. break. pr|
-<span class="h">6f 76 65</span> 2e 0a 00 00 00 00 00 00 00 00 00 00 00  |ove..............|</pre>
-
-  <div class="links">
-    <a href="https://github.com/ol2764RIT">github</a>
-    <a href="mailto:lazarioleg97@gmail.com">email</a>
-    <a href="/resume-Oleg-Lazari.pdf">resume</a>
-  </div>
-
-  <div class="section">
-    <div class="section-hd">vulnerabilities</div>
-
-    <div class="entry">
-      <span class="entry-id">CVE-2026-30409</span><span class="entry-tag">CRoaring / int underflow -> OOB read</span>
-      <h2>Out-of-bounds read in bitmap serialization</h2>
-      <p>Integer underflow in bitmap serialization -> OOB read. Structure-aware LibFuzzer harnesses at 90%+ code coverage. Coordinated disclosure.</p>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">about.txt - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
     </div>
-
-    <div class="entry">
-      <span class="entry-id">DjVuLibre</span><span class="entry-tag">heap overflow + UAF / RCE-class</span>
-      <h2>Heap buffer overflow &amp; use-after-free chain</h2>
-      <p>Both RCE-class. Resource-constrained coverage-guided fuzzing. 90-day coordinated disclosure.</p>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">Linux / ksmbd</span><span class="entry-tag">heap over-read + UAF write</span>
-      <h2>In-kernel SMB server memory-safety bugs</h2>
-      <p>Heap over-reads and UAF writes. Custom syzkaller definitions + agentic source analysis.</p>
+    <div class="win-body">
+      <h1>Oleg Lazari</h1>
+      <div class="sub">vulnerability research / reverse engineering / exploit dev</div>
+      <p>I break software and figure out why it broke: writing fuzzers, triaging crashes, building exploits. Mostly userland memory corruption, kernel stuff, and mobile targets right now.</p>
+      <p>I co-lead the <a href="https://www.ritsec.club/">RITSEC</a> Vulnerability Research Interest Group, where I mentor ~7 students on modern mitigations (PAC, MTE) and how to beat them. We're currently trying to fuzz XNU, which is going about as well as you'd expect.</p>
+      <p>BS Cybersecurity at RIT. Class of 2027. Glen Burnie, MD.</p>
+      <div class="links">
+        <a href="https://github.com/ol2764RIT">github</a>
+        <a href="mailto:lazarioleg97@gmail.com">email</a>
+        <a href="/resume-Oleg-Lazari.pdf">resume</a>
+      </div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-hd">research</div>
-
-    <div class="entry">
-      <span class="entry-id">V8</span><span class="entry-tag">browser exploitation</span>
-      <h2>Chrome / V8 n-day exploit chains</h2>
-      <p>Three published writeups + fully reliable PoC chains: <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">vulns.log - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
     </div>
-
-    <div class="entry">
-      <span class="entry-id"><a href="https://github.com/ol2764RIT/FuzzillAI">FuzzillAI</a></span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
-      <h2>Distributed, adaptive fuzzing framework</h2>
-      <p>10+ node distributed fuzzer, PostgreSQL-backed corpus sync. Thompson Sampling for mutator selection: ~35% faster coverage growth vs static weights. Coverage plateau detection with ML-based corpus generation. Turned up undocumented V8 JIT optimization flaws.</p>
-      <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">RE tooling</span><span class="entry-tag">automation</span>
-      <h2>Headless Ghidra pipeline</h2>
-      <p>Automated RE pipeline on headless Ghidra with LLaMA-based function signature recovery. Ran it on 4 ICS firmware images (Cisco IOS, Digi Transport, Phoenix Contact), cut manual analysis 70%.</p>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">eBPF</span><span class="entry-tag">kernel research</span>
-      <h2>Kernel stealth/persistence tooling</h2>
-      <p>eBPF-based process hiding via bpf_probe_read hook interception and syscall table manipulation. Built to study stealth/persistence techniques and inform defensive detection.</p>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">CTF design</span><span class="entry-tag">RITSEC CTF + ISTS 2026</span>
-      <h2>Challenge design</h2>
-      <p>Designed 5 challenges across 4 categories. Grounded in current papers (ePrint 2025/376, Tree Borrows PLDI 2025, Bourefis et al. MobiSec 2024): chained CSIDH-512 oracle attacks, Kipnis-Shamir UOV key recovery, Intel TSX anti-debugging RE, SDR/FHSS protocol RE, deterministic Rust+C CFI bypass.</p>
+    <div class="win-body">
+      <div class="entry">
+        <span class="entry-id">CVE-2026-30409</span><span class="entry-tag">CRoaring / int underflow -> OOB read</span>
+        <h2>Out-of-bounds read in bitmap serialization</h2>
+        <p>Integer underflow in bitmap serialization -> OOB read. Structure-aware LibFuzzer harnesses at 90%+ code coverage. Coordinated disclosure.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">DjVuLibre</span><span class="entry-tag">heap overflow + UAF / RCE-class</span>
+        <h2>Heap buffer overflow &amp; use-after-free chain</h2>
+        <p>Both RCE-class. Resource-constrained coverage-guided fuzzing. 90-day coordinated disclosure.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">Linux / ksmbd</span><span class="entry-tag">heap over-read + UAF write</span>
+        <h2>In-kernel SMB server memory-safety bugs</h2>
+        <p>Heap over-reads and UAF writes. Custom syzkaller definitions + agentic source analysis.</p>
+      </div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-hd">tools</div>
-    <ul class="tools">
-      <li><em>RE</em>: Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
-      <li><em>Fuzzing</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, ASan/UBSan/TSan/MSan, Valgrind</li>
-      <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
-      <li><em>Bug classes</em>: memory corruption, type confusion, integer arithmetic, race conditions, UAF</li>
-      <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 asm, Go, Bash</li>
-      <li><em>Infra</em>: Docker, Kubernetes, Git, CI/CD, PostgreSQL</li>
-      <li><em>Hardware</em>: eBPF, Linux kernel, UART/SPI/I2C, STM32, Saleae, JTAG, firmware</li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <div class="section-hd">current / upcoming</div>
-
-    <div class="entry">
-      <span class="entry-id">Custom KoTH protocol</span>
-      <p>Details TBD ;)</p>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">research - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
     </div>
-
-    <div class="entry">
-      <span class="entry-id">VRIG XNU fuzzer</span>
-      <p>Also secret.</p>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">CTF Architect</span>
-      <p>Expect custom challenges :3</p>
-    </div>
-
-    <div class="entry">
-      <span class="entry-id">Fuzzing and You</span><span class="entry-tag">name TBD</span>
-      <p>Will be talking about how to audit FOSS libs / firmware into getting some sweet CVEs and cred.</p>
+    <div class="win-body">
+      <div class="entry">
+        <span class="entry-id">V8</span><span class="entry-tag">browser exploitation</span>
+        <h2>Chrome / V8 n-day exploit chains</h2>
+        <p>Three published writeups + fully reliable PoC chains: <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068</a> (WASM/JS null type confusion), <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419</a> (ITW StoreStoreElimination), <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959</a> (Wasm type canonicalization + MurmurHash64A birthday attack). Type confusion -> sandbox escape -> code exec. Reversed TurboFan/Maglev pipelines, GC behavior, JSPI stack switching.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id"><a href="https://github.com/ol2764RIT/FuzzillAI">FuzzillAI</a></span><span class="entry-tag">fuzzing infrastructure / RITSEC VRIG</span>
+        <h2>Distributed, adaptive fuzzing framework</h2>
+        <p>10+ node distributed fuzzer, PostgreSQL-backed corpus sync. Thompson Sampling for mutator selection: ~35% faster coverage growth vs static weights. Coverage plateau detection with ML-based corpus generation. Turned up undocumented V8 JIT optimization flaws.</p>
+        <div class="chips"><span>Python</span><span>C/C++</span><span>Fuzzilli</span><span>PostgreSQL</span><span>LibFuzzer</span></div>
+      </div>
+      <div class="entry">
+        <span class="entry-id">RE tooling</span><span class="entry-tag">automation</span>
+        <h2>Headless Ghidra pipeline</h2>
+        <p>Automated RE pipeline on headless Ghidra with LLaMA-based function signature recovery. Ran it on 4 ICS firmware images (Cisco IOS, Digi Transport, Phoenix Contact), cut manual analysis 70%.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">eBPF</span><span class="entry-tag">kernel research</span>
+        <h2>Kernel stealth/persistence tooling</h2>
+        <p>eBPF-based process hiding via bpf_probe_read hook interception and syscall table manipulation. Built to study stealth/persistence techniques and inform defensive detection.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">CTF design</span><span class="entry-tag">RITSEC CTF + ISTS 2026</span>
+        <h2>Challenge design</h2>
+        <p>Designed 5 challenges across 4 categories. Grounded in current papers (ePrint 2025/376, Tree Borrows PLDI 2025, Bourefis et al. MobiSec 2024): chained CSIDH-512 oracle attacks, Kipnis-Shamir UOV key recovery, Intel TSX anti-debugging RE, SDR/FHSS protocol RE, deterministic Rust+C CFI bypass.</p>
+      </div>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-hd">talks</div>
-
-    <div class="entry">
-      <span class="entry-id">VRIG</span><span class="entry-tag">OS fundamentals</span>
-      <h2>Operating system internals for VR</h2>
-      <p>Process memory layout, virtual memory, syscall interface. Presented to VRIG members as foundation for kernel-level exploitation.</p>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">tools.ini - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
     </div>
-
-    <div class="entry">
-      <span class="entry-id">VRIG</span><span class="entry-tag">modern mitigations</span>
-      <h2>PAC and MTE: how they work and how to beat them</h2>
-      <p>ARM Pointer Authentication and Memory Tagging Extension internals, known bypass classes, and what they mean for exploitation on Apple Silicon and Android.</p>
+    <div class="win-body">
+      <ul class="tools">
+        <li><em>RE</em>: Ghidra, Binary Ninja, IDA Pro, GDB, x64dbg</li>
+        <li><em>Fuzzing</em>: AFL++, LibFuzzer, Fuzzilli, syzkaller, ASan/UBSan/TSan/MSan, Valgrind</li>
+        <li><em>Exploitation</em>: pwntools, ROP/JOP/SROP, heap exploitation, sandbox escape, type confusion</li>
+        <li><em>Bug classes</em>: memory corruption, type confusion, integer arithmetic, race conditions, UAF</li>
+        <li><em>Languages</em>: C/C++, Python, Rust, x86/x64 asm, Go, Bash</li>
+        <li><em>Infra</em>: Docker, Kubernetes, Git, CI/CD, PostgreSQL</li>
+        <li><em>Hardware</em>: eBPF, Linux kernel, UART/SPI/I2C, STM32, Saleae, JTAG, firmware</li>
+      </ul>
     </div>
   </div>
 
-  <div class="section">
-    <div class="section-hd">writing</div>
-    <ul class="blog-list">
-      <li>
-        <span class="date">2025-09-25</span>
-        <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068: V8 WASM/JS null type confusion</a>
-      </li>
-      <li>
-        <span class="date">2025-09-25</span>
-        <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419: V8 StoreStoreElimination (ITW)</a>
-      </li>
-      <li>
-        <span class="date">2025-09-25</span>
-        <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959: Wasm type canonicalization + birthday attack</a>
-      </li>
-      <li>
-        <span class="desc">Going to write about whatever I'm working on and all my ideas.</span>
-      </li>
-    </ul>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">upcoming.txt - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
+    </div>
+    <div class="win-body">
+      <div class="entry">
+        <span class="entry-id">Custom KoTH protocol</span>
+        <p>Details TBD ;)</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">VRIG XNU fuzzer</span>
+        <p>Also secret.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">CTF Architect</span>
+        <p>Expect custom challenges :3</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">Fuzzing and You</span><span class="entry-tag">name TBD</span>
+        <p>Will be talking about how to audit FOSS libs / firmware into getting some sweet CVEs and cred.</p>
+      </div>
+    </div>
   </div>
 
-  <footer>
-    <span>oleglazari.sh</span>
-    <span><a href="https://github.com/ol2764RIT">github</a> / <a href="mailto:lazarioleg97@gmail.com">email</a></span>
-  </footer>
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">talks - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
+    </div>
+    <div class="win-body">
+      <div class="entry">
+        <span class="entry-id">VRIG</span><span class="entry-tag">OS fundamentals</span>
+        <h2>Operating system internals for VR</h2>
+        <p>Process memory layout, virtual memory, syscall interface. Presented to VRIG members as foundation for kernel-level exploitation.</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">VRIG</span><span class="entry-tag">modern mitigations</span>
+        <h2>PAC and MTE: how they work and how to beat them</h2>
+        <p>ARM Pointer Authentication and Memory Tagging Extension internals, known bypass classes, and what they mean for exploitation on Apple Silicon and Android.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="win">
+    <div class="win-title">
+      <span class="win-title-text">blog.html - Notepad</span>
+      <div class="win-btns"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close">&#215;</span></div>
+    </div>
+    <div class="win-body">
+      <ul class="blog-list">
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2023-4068/">CVE-2023-4068: V8 WASM/JS null type confusion</a>
+        </li>
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2025-5419/">CVE-2025-5419: V8 StoreStoreElimination (ITW)</a>
+        </li>
+        <li>
+          <span class="date">2025-09-25</span>
+          <a href="https://blog.ritsec.club/posts/cve-2025-5959/">CVE-2025-5959: Wasm type canonicalization + birthday attack</a>
+        </li>
+        <li>
+          <span class="desc">Going to write about whatever I'm working on and all my ideas.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="taskbar">
+  <div class="start-btn">
+    <span class="start-flag"><svg viewBox="0 0 20 18"><rect x="1" y="1" width="8" height="7" fill="#FF0000" rx="1"/><rect x="11" y="1" width="8" height="7" fill="#00A2ED" rx="1"/><rect x="1" y="10" width="8" height="7" fill="#00A651" rx="1"/><rect x="11" y="10" width="8" height="7" fill="#FFB900" rx="1"/></svg></span>
+    start
+  </div>
+  <div class="tb-links">
+    <a href="https://github.com/ol2764RIT" class="tb-link">github</a>
+    <a href="mailto:lazarioleg97@gmail.com" class="tb-link">email</a>
+    <a href="/resume-Oleg-Lazari.pdf" class="tb-link">resume</a>
+  </div>
+  <div class="tray" id="clock"></div>
 </div>
 
 <script>
 (function(){
   document.documentElement.classList.remove("no-js");
+
+  var ck=document.getElementById("clock");
+  function tick(){
+    var d=new Date();
+    ck.textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+  }
+  tick();setInterval(tick,30000);
+
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   var el=document.getElementById("boot"),log=document.getElementById("log");
   var L=[
-"[    0.000000] Linux version 6.8.0-oleg (oleg@workstation) (gcc 13.2.0) #1 SMP PREEMPT_DYNAMIC",
-"[    0.000000] Command line: BOOT_IMAGE=/vmlinuz root=/dev/nvme0n1p2 ro quiet loglevel=4",
-"[    0.000000] BIOS-provided physical RAM map:",
-"[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff] usable",
-"[    0.000000] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff] reserved",
-"[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x00000004bfffffff] usable",
-"[    0.000000] NX (Execute Disable) protection: active",
-"[    0.000000] SMAP (Supervisor Mode Access Prevention): active",
-"[    0.000000] SMEP (Supervisor Mode Execution Prevention): active",
-"[    0.000000] extended physical RAM map:",
-"[    0.000000]  reserve setup_data: [mem 0x0000000000000000-0x000000000009ffff] usable",
-"[    0.000000] last_pfn = 0x4c0000 max_arch_pfn = 0x400000000",
-"[    0.001204] x86/fpu: x87 FPU on board",
-"[    0.001204] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'",
-"[    0.001204] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'",
-"[    0.001204] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'",
-"[    0.003100] DMAR: IOMMU enabled",
-"[    0.005800] Freeing SMP alternatives memory: 44K",
-"[    0.009142] Memory: 16344480K/16777216K available (14336K kernel code, 2048K rwdata, 8192K rodata)",
-"[    0.009142] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1",
-"[    0.012001] rcu: Hierarchical RCU implementation.",
-"[    0.014220] rcu:     RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=8.",
-"[    0.018400] Spectre V1 : Mitigation: usercopy/swapgs barriers",
-"[    0.018400] Spectre V2 : Mitigation: Enhanced / Automatic IBRS",
-"[    0.018400] Spectre V2 : Spectre v2 / SpectreRSB mitigation: Filling RSB on context switch",
-"[    0.018400] Spectre BHI: BHI mitigation: SW loop, KVM: SW loop",
-"[    0.021700] Retbleed  : Mitigation: Enhanced IBRS",
-"[    0.025000] pid_max: default: 32768 minimum: 301",
-"[    0.028300] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor",
-"[    0.031400] Mount-cache hash table entries: 65536",
-"[    0.034200] Last longest-level cache (LLC) shared by CPU threads: 0-7",
-"[    0.037600] smpboot: CPU0: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz (family: 0x6)",
-"[    0.040100] Performance Events: PEBS fmt4+-baseline, 32-deep LBR, Intel PMU driver.",
-"[    0.043200] ACPI: SSDT 0x00000000BFEF0000 000614 (v02 INTEL CpuSsdt)",
-"[    0.046800] KASAN: initialized shadow memory [0xdffffc0000000000-0xdffffc3fffffffff]",
-"[    0.049900] NET: Registered PF_NETLINK/PF_ROUTE protocol family",
-"[    0.052100] NET: Registered PF_INET protocol family",
-"[    0.055400] PCI: Using configuration type 1 for base access",
-"[    0.058200] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x21c3677ecbe",
-"[    0.061800] ACPI: Added _OSI(Module Device) _OSI(Processor Device) _OSI(3.0 _SCP Extensions)",
-"[    0.065100] ACPI: EC: interrupt mode.",
-"[    0.068700] pci 0000:00:02.0: [8086:9a49] type 00 class 0x030000",
-"[    0.072400] pci 0000:01:00.0: [10de:2520] type 00 class 0x030200",
-"[    0.075100] nvme nvme0: pci function 0000:04:00.0",
-"[    0.078300] nvme nvme0: 8/0/0 default/read/poll queues",
-"[    0.081600] nvme nvme0: Identified 1 namespace(s)",
-"[    0.084200]  nvme0n1: p1 p2 p3",
-"[    0.087100] EXT4-fs (nvme0n1p2): mounted filesystem with ordered data mode.",
-"[    0.090400] initramfs: loading modules",
-"[    0.093800] Loading segment <span class='w'>.text</span> ............. <span class='ok'>ok</span>",
-"[    0.096200] Loading segment <span class='w'>.vulns</span> ............ <span class='ok'>ok</span>",
-"[    0.098700] Loading segment <span class='w'>.research</span> ........ <span class='ok'>ok</span>",
-"[    0.101200] Loading segment <span class='w'>.toolchain</span> ....... <span class='ok'>ok</span>",
-"[    0.103800] Loading segment <span class='w'>.blog</span> ............ <span class='ok'>ok</span>",
-"[    0.106400] ASLR: randomizing layout, base: 0x7f4a2c000000",
-"[    0.109000] Stack canary: initialized",
-"[    0.111600] <span class='w'>fuzzer</span>: AFL++ harness standing by",
-"[    0.114200] <span class='w'>ghidra</span>: headless analysis pipeline loaded",
-"[    0.116800] <span class='w'>syzkaller</span>: XNU definitions loaded",
-"[    0.119400] <span class='w'>pwntools</span>: context(arch='amd64', os='linux')",
-"[    0.122000] All segments mapped. Entry point: <span class='w'>_start</span>",
-"[    0.124600] <span class='h'>oleglazari.sh ready</span>",
+"<span class='w'>Microsoft (R) Windows XP Professional (Build 2600.xpsp_sp3_qfe.080814-1236)</span>",
+"<span class='w'>1 System Processor [16384 MB Memory]</span>",
+"",
+"multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS",
+"",
+"Loaded driver \\WINDOWS\\system32\\ntoskrnl.exe",
+"Loaded driver \\WINDOWS\\system32\\hal.dll",
+"Loaded driver \\WINDOWS\\system32\\KDCOM.DLL",
+"Loaded driver \\WINDOWS\\system32\\BOOTVID.dll",
+"Loaded driver \\WINDOWS\\system32\\config\\system",
+"Loaded driver \\WINDOWS\\system32\\config\\system.sav",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\ACPI.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\WMILIB.SYS",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\pci.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\isapnp.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\compbatt.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\BATTC.SYS",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\intelide.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\PCIIDEX.SYS",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\MountMgr.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\ftdisk.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\VolSnap.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\disk.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\CLASSPNP.SYS",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\fltmgr.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\sr.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\Ntfs.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\KSecDD.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\Ndis.sys",
+"Loaded driver \\WINDOWS\\system32\\DRIVERS\\Mup.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\agp440.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\atapi.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\Tcpip.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\IPSec.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\netbt.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\afd.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\rdbss.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\mrxsmb.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\Fips.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\wanarp.sys",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\ndisuio.sys",
+"",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>fuzz_engine.sys</span>",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>vuln_scanner.sys</span>",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>ghidra_headless.sys</span>",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>syzkaller_defs.sys</span>",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>pwntools.sys</span>",
+"Loaded driver \\SystemRoot\\system32\\DRIVERS\\<span class='w'>aflpp_harness.sys</span>",
+"",
+"<span class='w'>Windows XP Professional</span>",
+"Starting up...",
+"",
+"<span class='g'>oleglazari.sh ready</span>",
   ];
   var i=0;
   (function next(){
