@@ -828,7 +828,6 @@ function solClick(src,idx){
     }
     if(src==="tab"){
       var col=solTab[idx];
-      if(col.length===0&&card.rank==="K"){solTab[idx].push(solWaste.pop());solRender();return}
       if(col.length>0&&solCanStack(card,col[col.length-1])){solTab[idx].push(solWaste.pop());solRender();return}
     }
   }
@@ -847,11 +846,6 @@ function solClick(src,idx){
     }
     if(src==="tab"){
       var toCol=solTab[idx];
-      if(toCol.length===0&&card.rank==="K"){
-        solTab[idx]=toCol.concat(cards);solTab[from.idx]=fromCol.slice(0,ci);
-        if(solTab[from.idx].length>0){var last=solTab[from.idx][solTab[from.idx].length-1];if(!last.up)last.up=true}
-        solRender();return;
-      }
       if(toCol.length>0&&solCanStack(card,toCol[toCol.length-1])){
         solTab[idx]=toCol.concat(cards);solTab[from.idx]=fromCol.slice(0,ci);
         if(solTab[from.idx].length>0){var last=solTab[from.idx][solTab[from.idx].length-1];if(!last.up)last.up=true}
