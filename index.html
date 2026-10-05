@@ -583,7 +583,7 @@ function msRender(){
       b.className="rev";
       if(msBoard[i][j]===-1)b.innerHTML="&#128163;";
       else if(msBoard[i][j]>0){b.textContent=msBoard[i][j];b.classList.add("ms"+msBoard[i][j])}
-    }else if(msFlags[i][j]){b.textContent="&#9873;";b.className="flag";fl++}
+    }else if(msFlags[i][j]){b.innerHTML="⚑";b.className="flag";fl++}
     b.addEventListener("click",msClick);
     b.addEventListener("contextmenu",msRight);
     g.appendChild(b);
