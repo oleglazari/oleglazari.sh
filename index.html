@@ -181,7 +181,8 @@
   .sol-fnd-pile{width:56px;height:76px;border:2px solid rgba(255,255,255,0.3);border-radius:4px;
     display:flex;align-items:center;justify-content:center;font:18px serif;color:rgba(255,255,255,0.3)}
   #sol-tab{display:flex;gap:6px}
-  .sol-col{width:56px;min-height:76px;position:relative}
+  .sol-col{width:56px;min-height:76px;position:relative;border-radius:4px}
+  .sol-col.king-target{background:rgba(255,215,0,0.4);border:2px dashed #FFD700;cursor:pointer}
   .sol-card{width:56px;height:76px;border-radius:4px;position:absolute;left:0;
     font:bold 13px Tahoma,Geneva,sans-serif;cursor:pointer;user-select:none;
     border:1px solid #999;box-shadow:1px 1px 2px rgba(0,0,0,0.2)}
@@ -796,11 +797,23 @@ function solColor(c){return c.suit<2?"red":"black"}
 function solVal(c){return RANKS.indexOf(c.rank)}
 
 function solInit(){
-  var deck=[];
-  for(var s=0;s<4;s++)for(var r=0;r<13;r++)deck.push(solCard(s,RANKS[r]));
-  for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t}
-  solTab=[];for(var c=0;c<7;c++){solTab[c]=[];for(var r=0;r<=c;r++){var card=deck.pop();card.up=r===c;solTab[c].push(card)}}
-  solStock=deck;solWaste=[];
+  // Build accessibility order: each suit's cards appear A→K,
+  // guaranteeing a winning path exists
+  var ao=[],sn=[0,0,0,0];
+  for(var i=0;i<52;i++){
+    var av=[];for(var s=0;s<4;s++)if(sn[s]<13)av.push(s);
+    var ps=av[Math.floor(Math.random()*av.length)];
+    ao.push(solCard(ps,RANKS[sn[ps]]));sn[ps]++;
+  }
+  var pos=0;solTab=[];
+  for(var c=0;c<7;c++){
+    solTab[c]=[];var cc=[];
+    for(var r=0;r<=c;r++)cc.push(ao[pos++]);
+    cc.reverse();
+    for(var r=0;r<cc.length;r++){cc[r].up=r===cc.length-1;solTab[c].push(cc[r])}
+  }
+  var sc=[];for(var i=pos;i<52;i++)sc.push(ao[i]);
+  sc.reverse();solStock=sc;solWaste=[];
   solFound=[[],[],[],[]];
   solSel=null;
   solRender();
@@ -888,6 +901,13 @@ function solRender(){
   tab.innerHTML="";
   for(var c=0;c<7;c++){
     var col=document.createElement("div");col.className="sol-col";
+    var selIsKing=false;
+    if(solSel){
+      if(solSel.src==="waste"&&solWaste.length>0&&solWaste[solWaste.length-1].rank==="K")selIsKing=true;
+      if(solSel.src==="tab"&&solTab[solSel.idx]){var si=solSel.ci!==undefined?solSel.ci:solTab[solSel.idx].length-1;
+        if(solTab[solSel.idx][si]&&solTab[solSel.idx][si].rank==="K")selIsKing=true}
+    }
+    if(solTab[c].length===0&&selIsKing)col.classList.add("king-target");
     for(var r=0;r<solTab[c].length;r++){
       var card=solTab[c][r];
       var el=solMakeCard(card);
