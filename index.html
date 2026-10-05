@@ -907,7 +907,10 @@ function solRender(){
       if(solSel.src==="tab"&&solTab[solSel.idx]){var si=solSel.ci!==undefined?solSel.ci:solTab[solSel.idx].length-1;
         if(solTab[solSel.idx][si]&&solTab[solSel.idx][si].rank==="K")selIsKing=true}
     }
-    if(solTab[c].length===0&&selIsKing)col.classList.add("king-target");
+    if(solTab[c].length===0&&selIsKing){
+      col.classList.add("king-target");
+      (function(ci){col.onclick=function(){solClick("tab",ci)}})(c);
+    }
     for(var r=0;r<solTab[c].length;r++){
       var card=solTab[c][r];
       var el=solMakeCard(card);
@@ -921,7 +924,7 @@ function solRender(){
       col.appendChild(el);
     }
     col.style.height=Math.max(76,(solTab[c].length-1)*20+76)+"px";
-    (function(ci){col.addEventListener("click",function(e){
+    if(solTab[c].length>0)(function(ci){col.addEventListener("click",function(e){
       if(e.target===col&&solSel)solClick("tab",ci);
     })})(c);
     tab.appendChild(col);
