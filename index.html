@@ -120,6 +120,49 @@
     background:#0D47A1;padding:2px 12px;height:28px;display:flex;align-items:center;
     border-left:2px solid #1050B0;text-shadow:1px 1px 1px rgba(0,0,0,0.3)}
 
+  .start-btn{cursor:pointer;position:relative}
+  .start-menu{display:none;position:absolute;bottom:36px;left:0;width:240px;
+    background:#ECE9D8;border:2px solid #0055EA;border-radius:8px 8px 0 0;
+    box-shadow:3px -3px 10px rgba(0,0,0,0.35);z-index:60}
+  .start-menu.open{display:block}
+  .start-menu-header{
+    background:linear-gradient(180deg,#0650CC 0%,#0349C1 50%,#0553CE 100%);
+    padding:8px 10px;border-radius:6px 6px 0 0;
+    color:#fff;font:bold 14px Tahoma,Geneva,sans-serif;
+    text-shadow:1px 1px 2px rgba(0,0,50,0.6)}
+  .start-menu-items{padding:4px 0}
+  .start-menu-item{display:flex;align-items:center;gap:8px;padding:6px 12px;
+    cursor:pointer;font:13px Tahoma,Geneva,sans-serif;color:#000}
+  .start-menu-item:hover{background:#0055EA;color:#fff}
+  .start-menu-sep{height:1px;background:#D2CFC0;margin:4px 8px}
+
+  #ms-win{position:fixed;z-index:50;display:none;
+    border-radius:8px 8px 0 0;box-shadow:3px 4px 14px rgba(0,0,0,0.4)}
+  #ms-win.open{display:block}
+  #ms-win .win-title{cursor:move}
+  #ms-bar{display:flex;gap:12px;padding:4px 8px;background:#ECE9D8;
+    border:2px solid #0055EA;border-top:none;font:12px Tahoma,Geneva,sans-serif}
+  #ms-bar span{cursor:pointer;color:#000}
+  #ms-bar span:hover{color:#003399}
+  #ms-board{background:#C0C0C0;border:2px solid #0055EA;border-top:none;padding:6px}
+  #ms-info{display:flex;justify-content:space-between;align-items:center;
+    padding:4px;margin-bottom:4px;background:#C0C0C0;
+    border:2px inset #808080}
+  #ms-info .counter{background:#000;color:#f00;font:bold 16px "Lucida Console",Consolas,monospace;
+    padding:2px 6px;min-width:40px;text-align:center}
+  #ms-face{font-size:20px;cursor:pointer;background:#C0C0C0;border:2px outset #fff;
+    width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+    line-height:1}
+  #ms-face:active{border-style:inset}
+  #ms-grid{display:grid;gap:0}
+  #ms-grid button{width:24px;height:24px;font:bold 13px Tahoma,Geneva,sans-serif;
+    border:2px outset #fff;background:#C0C0C0;cursor:pointer;padding:0;color:#000}
+  #ms-grid button:active:not(.rev){border-style:inset}
+  #ms-grid button.rev{border:1px solid #808080;background:#C0C0C0;cursor:default}
+  #ms-grid button.flag{color:#f00}
+  .ms1{color:#0000FF}.ms2{color:#008000}.ms3{color:#FF0000}.ms4{color:#000080}
+  .ms5{color:#800000}.ms6{color:#008080}.ms7{color:#000}.ms8{color:#808080}
+
   @media(prefers-reduced-motion:reduce){#boot{display:none}}
   @media(max-width:600px){
     .desktop{padding:8px;columns:1}
@@ -288,8 +331,37 @@
 
 </div>
 
+<div id="ms-win">
+  <div class="win-title" id="ms-drag">
+    <span class="win-title-text">Minesweeper</span>
+    <div class="win-btns" aria-hidden="true"><span class="win-btn win-btn-min">_</span><span class="win-btn win-btn-max">&#9723;</span><span class="win-btn win-btn-close" onclick="document.getElementById('ms-win').classList.remove('open')">&#215;</span></div>
+  </div>
+  <div id="ms-bar"><span onclick="msInit(9,9,10)">Beginner</span><span onclick="msInit(16,16,40)">Intermediate</span><span onclick="msInit(16,30,99)">Expert</span></div>
+  <div id="ms-board">
+    <div id="ms-info">
+      <div class="counter" id="ms-mines">010</div>
+      <div id="ms-face" onclick="msInit()">&#128578;</div>
+      <div class="counter" id="ms-time">000</div>
+    </div>
+    <div id="ms-grid"></div>
+  </div>
+</div>
+
 <div class="taskbar">
-  <div class="start-btn">
+  <div class="start-btn" id="start-btn">
+    <div class="start-menu" id="start-menu">
+      <div class="start-menu-header">Oleg Lazari</div>
+      <div class="start-menu-items">
+        <div class="start-menu-item" onclick="document.getElementById('start-menu').classList.remove('open');document.getElementById('ms-win').classList.add('open');msInit(9,9,10)">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" fill="#C0C0C0" rx="1"/><rect x="3" y="3" width="4" height="4" fill="#FF0000"/><rect x="9" y="9" width="4" height="4" fill="#0000FF"/><rect x="9" y="3" width="4" height="4" fill="#FF0000"/></svg>
+          Minesweeper
+        </div>
+        <div class="start-menu-sep"></div>
+        <div class="start-menu-item" onclick="document.getElementById('start-menu').classList.remove('open');window.location='/blog'">
+          Blog
+        </div>
+      </div>
+    </div>
     <span class="start-flag"><svg viewBox="0 0 20 18"><rect x="1" y="1" width="8" height="7" fill="#FF0000" rx="1"/><rect x="11" y="1" width="8" height="7" fill="#00A2ED" rx="1"/><rect x="1" y="10" width="8" height="7" fill="#00A651" rx="1"/><rect x="11" y="10" width="8" height="7" fill="#FFB900" rx="1"/></svg></span>
     start
   </div>
@@ -466,6 +538,108 @@
       setTimeout(function(){el.classList.add("done");try{sessionStorage.setItem("booted","1")}catch(e){}},600);
     }
   })();
+})();
+
+// Start menu
+var startBtn=document.getElementById("start-btn");
+var startMenu=document.getElementById("start-menu");
+startBtn.addEventListener("click",function(e){
+  if(e.target.closest(".start-menu"))return;
+  startMenu.classList.toggle("open");
+});
+document.addEventListener("click",function(e){
+  if(!startBtn.contains(e.target))startMenu.classList.remove("open");
+});
+
+// Minesweeper
+var msR,msC,msM,msBoard,msRevealed,msFlags,msOver,msTick,msT;
+function msInit(r,c,m){
+  r=r||msR||9;c=c||msC||9;m=m||msM||10;
+  msR=r;msC=c;msM=m;msOver=false;msT=0;
+  clearInterval(msTick);msTick=null;
+  document.getElementById("ms-face").innerHTML="&#128578;";
+  document.getElementById("ms-time").textContent="000";
+  msBoard=[];msRevealed=[];msFlags=[];
+  for(var i=0;i<r;i++){msBoard[i]=[];msRevealed[i]=[];msFlags[i]=[];
+    for(var j=0;j<c;j++){msBoard[i][j]=0;msRevealed[i][j]=false;msFlags[i][j]=false}}
+  var mines=0;
+  while(mines<m){var ri=Math.floor(Math.random()*r),ci=Math.floor(Math.random()*c);
+    if(msBoard[ri][ci]!==-1){msBoard[ri][ci]=-1;mines++}}
+  for(var i=0;i<r;i++)for(var j=0;j<c;j++)if(msBoard[i][j]!==-1){
+    var n=0;for(var di=-1;di<=1;di++)for(var dj=-1;dj<=1;dj++){
+      var ni=i+di,nj=j+dj;if(ni>=0&&ni<r&&nj>=0&&nj<c&&msBoard[ni][nj]===-1)n++}
+    msBoard[i][j]=n}
+  msRender();
+}
+function msRender(){
+  var g=document.getElementById("ms-grid");
+  g.style.gridTemplateColumns="repeat("+msC+",24px)";
+  g.innerHTML="";
+  var fl=0;
+  for(var i=0;i<msR;i++)for(var j=0;j<msC;j++){
+    var b=document.createElement("button");
+    b.dataset.r=i;b.dataset.c=j;
+    if(msRevealed[i][j]){
+      b.className="rev";
+      if(msBoard[i][j]===-1)b.innerHTML="&#128163;";
+      else if(msBoard[i][j]>0){b.textContent=msBoard[i][j];b.classList.add("ms"+msBoard[i][j])}
+    }else if(msFlags[i][j]){b.textContent="&#9873;";b.className="flag";fl++}
+    b.addEventListener("click",msClick);
+    b.addEventListener("contextmenu",msRight);
+    g.appendChild(b);
+  }
+  document.getElementById("ms-mines").textContent=String(msM-fl).padStart(3,"0");
+}
+function msClick(e){
+  if(msOver)return;
+  var r=+e.target.dataset.r,c=+e.target.dataset.c;
+  if(msFlags[r][c])return;
+  if(!msTick)msTick=setInterval(function(){msT++;
+    document.getElementById("ms-time").textContent=String(Math.min(msT,999)).padStart(3,"0")},1000);
+  if(msBoard[r][c]===-1){
+    msOver=true;clearInterval(msTick);
+    document.getElementById("ms-face").innerHTML="&#128565;";
+    for(var i=0;i<msR;i++)for(var j=0;j<msC;j++)if(msBoard[i][j]===-1)msRevealed[i][j]=true;
+    msRender();return}
+  msFlood(r,c);msRender();msCheckWin();
+}
+function msRight(e){
+  e.preventDefault();if(msOver)return;
+  var r=+e.target.dataset.r,c=+e.target.dataset.c;
+  if(msRevealed[r][c])return;
+  msFlags[r][c]=!msFlags[r][c];msRender();
+}
+function msFlood(r,c){
+  if(r<0||r>=msR||c<0||c>=msC||msRevealed[r][c]||msFlags[r][c])return;
+  msRevealed[r][c]=true;
+  if(msBoard[r][c]===0)for(var di=-1;di<=1;di++)for(var dj=-1;dj<=1;dj++)msFlood(r+di,c+dj);
+}
+function msCheckWin(){
+  var count=0;
+  for(var i=0;i<msR;i++)for(var j=0;j<msC;j++)if(msRevealed[i][j])count++;
+  if(count===msR*msC-msM){
+    msOver=true;clearInterval(msTick);
+    document.getElementById("ms-face").innerHTML="&#128526;";
+  }
+}
+
+// Drag minesweeper window
+(function(){
+  var win=document.getElementById("ms-win"),drag=document.getElementById("ms-drag");
+  var ox,oy,sx,sy,moving=false;
+  drag.addEventListener("mousedown",function(e){
+    if(e.target.closest(".win-btns"))return;
+    moving=true;ox=e.clientX;oy=e.clientY;
+    var r=win.getBoundingClientRect();sx=r.left;sy=r.top;
+    e.preventDefault();
+  });
+  document.addEventListener("mousemove",function(e){
+    if(!moving)return;
+    win.style.left=(sx+e.clientX-ox)+"px";
+    win.style.top=(sy+e.clientY-oy)+"px";
+  });
+  document.addEventListener("mouseup",function(){moving=false});
+  win.style.left="calc(50% - 140px)";win.style.top="100px";
 })();
 </script>
 </body>
