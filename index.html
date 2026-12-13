@@ -38,7 +38,7 @@
     padding:24px 20px;font:14px/1.7 "Lucida Console",Consolas,monospace;color:#aaa}
   #boot .w{color:#fff}
   #boot .g{color:#0a0}
-  #boot.done{opacity:0;pointer-events:none;transition:opacity .6s}
+  #boot.done{opacity:0;pointer-events:none;transition:opacity .3s}
   .no-js #boot{display:none}
 
   .desktop{padding:20px 16px;max-width:1400px;margin:0 auto;
@@ -320,16 +320,20 @@
         <p>Also secret.</p>
       </div>
       <div class="entry">
-        <span class="entry-id">CTF Architect</span>
+        <span class="entry-id">ISTS CTF Lead</span>
         <p>Expect custom challenges :3</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">RITSEC CTF Competition Architect</span>
+        <p>Expect custom challenges :3</p>
+      </div>
+      <div class="entry">
+        <span class="entry-id">wolfSSL + OpenSSL bug fixes</span>
+        <p>Commits coming soon.</p>
       </div>
       <div class="entry">
         <span class="entry-id">Maybe More CVEs</span>
         <p>Can't say much right now :(</p>
-      </div>
-      <div class="entry">
-        <span class="entry-id">Concepts of Kernel Exploitation</span>
-        <p>Intro to KernEx (Linux flavored + some windows :D)</p>
       </div>
     </div>
   </div>
@@ -616,14 +620,23 @@
 "",
 "<span class='g'>oleglazari.sh ready</span>",
   ];
-  var i=0;
+  var i=0,html="",fin=false;
+  function finish(){
+    if(fin)return;fin=true;
+    el.classList.add("done");try{sessionStorage.setItem("booted","1")}catch(e){}
+    document.removeEventListener("keydown",finish);
+  }
+  el.addEventListener("click",finish);
+  document.addEventListener("keydown",finish);
   (function next(){
+    if(fin)return;
     if(i<L.length){
-      log.innerHTML+=(i?"\n":"")+L[i];i++;
+      for(var n=0;n<4&&i<L.length;n++,i++)html+=(i?"\n":"")+L[i];
+      log.innerHTML=html;
       el.scrollTop=el.scrollHeight;
-      setTimeout(next,50+Math.random()*80);
+      setTimeout(next,15+Math.random()*20);
     }else{
-      setTimeout(function(){el.classList.add("done");try{sessionStorage.setItem("booted","1")}catch(e){}},600);
+      setTimeout(finish,250);
     }
   })();
 })();
